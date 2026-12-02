@@ -167,6 +167,10 @@ def page_hero(img, crumb, eyebrow, h1, sub, actions, text='', stats=None, long=F
                 H1=h1, SUB=sub, TEXT='<p class="ak-ph__text">%s</p>' % text if text else '', ACTIONS=actions, STATS=st)
 
 
+ICONS = ('<link rel="icon" href="images/favicon.ico" sizes="48x48">'
+         # SVG-иконка встроена: файлы .svg в общей папке получают служебные метаданные и раздуваются
+         '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27/%3E%3Cpath fill=%27%23E8A020%27 fill-rule=%27evenodd%27 d=%27M25 11h14l15 42H43.5l-3-9h-17l-3 9H10zm1.3 24h11.4L32 18.5z%27/%3E%3C/svg%3E">'
+         '<link rel="apple-touch-icon" href="images/apple-touch-icon.png">')
 HERO_STATS = [('500+', 'проверенных ТС'), ('2000+', 'перевозок'), ('15+', 'лет опыта')]
 
 
@@ -422,8 +426,7 @@ def standalone(title, desc, blocks, extra=''):
     body = '\n'.join(b for _, b in blocks)
     head = ('<!DOCTYPE html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="icon" href="images/tildafavicon.ico">\n'
-            % (esc(title), esc(desc)))
+            '<title>%s</title>\n<meta name="description" content="%s">\n' % (esc(title), esc(desc))) + ICONS + '\n'
     return (head + extra + head_code() +
             '<style>html{scroll-behavior:smooth}body{margin:0;background:#000;color:#fff;font-family:var(--ak-text);'
             '-webkit-font-smoothing:antialiased}</style>\n</head>\n<body>\n%s\n</body>\n</html>\n' % body)
@@ -574,6 +577,8 @@ def build_home():
         with open(p, encoding='utf-8') as f:
             s = f.read()
         s = re.sub(r'<style id="ak-base-styles">.*?</style><script id="ak-base-js">.*?</script>', '', s, flags=re.S)
+        s = s.replace('<link rel="shortcut icon" href="images/tildafavicon.ico" type="image/x-icon"/>', ICONS)
+        s = re.sub(r'<link rel="icon" href="images/favicon\.ico".*?<link rel="apple-touch-icon"[^>]*>', lambda m: ICONS, s, count=1, flags=re.S)
         i = s.find('<style id="ak-cta-styles">')
         s = s[:i] + head + s[i:]
         s = splice(s, '4555717901', read('01-hero.html'))

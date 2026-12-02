@@ -103,8 +103,9 @@ def inner(src, path):
     with open(os.path.join(B.AKSERA, src), encoding='utf-8') as f:
         s = clean(f.read())
     title, desc = page_meta(s)
-    s = s.replace('<link rel="icon" href="images/tildafavicon.ico">',
-                  '<link rel="icon" href="/images/tildafavicon.ico">\n' + head_tags(path, title, desc), 1)
+    s = s.replace('<link rel="apple-touch-icon" href="images/apple-touch-icon.png">',
+                  '<link rel="apple-touch-icon" href="images/apple-touch-icon.png">\n' + head_tags(path, title, desc), 1)
+    assert 'og:title' in s
     if path in ('/uslugi/', '/proekty/', '/o-kompanii/'):
         name = {'/uslugi/': 'Услуги', '/proekty/': 'Проекты', '/o-kompanii/': 'О компании'}[path]
         s = s.replace('</title>', '</title>\n' + B.ld(B.crumbs_ld([('Главная', '/'), (name, path)])).rstrip(), 1)
@@ -239,7 +240,8 @@ def main():
                 p = '/uslugi/%s/' % sid
                 write(p.strip('/') + '/index.html', inner('usluga-%s.html' % sid, p))
                 paths.append(p)
-    write('404.html', NOT_FOUND)
+    shutil.copy(os.path.join(B.AKSERA, 'images', 'favicon.ico'), os.path.join(DIR, 'favicon.ico'))
+    write('404.html', NOT_FOUND.replace('<title>', B.ICONS.replace('images/', '/images/') + '\n<title>', 1))
     write('sitemap.xml', sitemap(paths))
     write('robots.txt', ROBOTS.format(url=D.SITE_URL))
     write('llms.txt', llms())
