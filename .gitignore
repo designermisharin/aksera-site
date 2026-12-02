@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+site/tilda/
+site/deploy/*.zip
+site/deploy/aksera-*/
+.DS_Store

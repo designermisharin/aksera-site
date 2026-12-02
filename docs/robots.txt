@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+# Поисковые и ИИ-боты не закрыты: Яндекс, Google, Bing, ChatGPT, Perplexity, Claude
+User-agent: Yandex
+Allow: /
+
+Sitemap: https://aksera.ru/sitemap.xml

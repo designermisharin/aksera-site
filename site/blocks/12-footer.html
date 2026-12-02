@@ -1,0 +1,167 @@
+<!-- Подвал с контактами и реквизитами. Значения в {{…}} подставляет site/build/build.py. -->
+<style>
+  .ak-ft {
+    position: relative;
+    padding: clamp(72px, 8vw, 112px) 0 32px;
+    background: #050505;
+    border-top: 1px solid var(--ak-line);
+    color: var(--ak-body);
+    font-family: var(--ak-text);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow: hidden;
+  }
+
+  .ak-ft *, .ak-ft *::before, .ak-ft *::after { box-sizing: border-box; }
+
+  .ak-ft a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
+  .ak-ft a:hover { color: var(--ak-accent); }
+  .ak-ft a:focus-visible { outline: 1px solid var(--ak-accent); outline-offset: 3px; }
+
+  .ak-ft__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+    gap: 48px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--ak-line);
+  }
+
+  .ak-ft__logo {
+    display: inline-block;
+    font-family: var(--ak-display);
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--ak-ink) !important;
+  }
+
+  .ak-ft__about { margin: 20px 0 28px; max-width: 34ch; color: var(--ak-muted); }
+
+  .ak-ft__phone {
+    display: block;
+    font-family: var(--ak-display);
+    font-size: clamp(24px, 2.2vw, 32px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+    color: var(--ak-ink) !important;
+  }
+
+  .ak-ft__phone:hover { color: var(--ak-accent) !important; }
+
+  .ak-ft__mail { display: inline-block; margin-top: 8px; }
+
+  .ak-ft__msg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+
+  .ak-ft__msg a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid var(--ak-line);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    color: var(--ak-ink);
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .ak-ft__msg a:hover { border-color: var(--ak-accent); }
+
+  .ak-ft__h {
+    margin: 0 0 20px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--ak-accent);
+  }
+
+  .ak-ft__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+
+  .ak-ft__req { margin: 0; display: grid; gap: 10px; }
+  .ak-ft__req div { display: grid; gap: 2px; }
+  .ak-ft__req dt { font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase; color: #5C5C5C; }
+  .ak-ft__req dd { margin: 0; }
+
+  .ak-ft__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 28px;
+    font-size: 12px;
+    color: #5C5C5C;
+  }
+
+  .ak-ft__mark {
+    margin: 48px 0 0;
+    font-family: var(--ak-display);
+    font-size: clamp(64px, 17vw, 260px);
+    font-weight: 500;
+    line-height: 0.8;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    text-align: center;
+    color: transparent;
+    background: linear-gradient(180deg, #1A1A1A 0%, #050505 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    user-select: none;
+  }
+
+  @media (max-width: 1000px) {
+    .ak-ft__top { grid-template-columns: 1fr 1fr; }
+    .ak-ft__brand { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 640px) {
+    .ak-ft__top { grid-template-columns: 1fr; gap: 36px; }
+  }
+</style>
+<footer class="ak-ft" id="contacts">
+  <div class="ak-wrap">
+    <div class="ak-ft__top">
+      <div class="ak-ft__brand">
+        <a href="/" class="ak-ft__logo" aria-label="Аксера — на главную">АКСЕРА</a>
+        <p class="ak-ft__about">Перевозка спецтехники, оборудования и негабаритных грузов по России и СНГ.</p>
+        <a class="ak-ft__phone" href="tel:{{PHONE_RAW}}">{{PHONE}}</a>
+        <a class="ak-ft__mail" href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+        <div class="ak-ft__msg">
+          <a href="https://t.me/{{MSG_RAW}}" target="_blank" rel="noopener">Telegram</a>
+          <a href="tel:{{MSG_RAW}}" title="Мессенджер MAX: {{MSG}}">MAX</a>
+        </div>
+      </div>
+      <nav aria-label="Разделы сайта">
+        <p class="ak-ft__h">Разделы</p>
+        <ul class="ak-ft__list">
+          <li><a href="/">Главная</a></li>
+          <li><a href="/uslugi">Услуги</a></li>
+          <li><a href="/proekty">Проекты</a></li>
+          <li><a href="/o-kompanii">О компании</a></li>
+          <li><a href="#quiz">Рассчитать стоимость</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Популярные услуги">
+        <p class="ak-ft__h">Услуги</p>
+        <ul class="ak-ft__list">{{FOOT_SERVICES}}</ul>
+      </nav>
+      <div>
+        <p class="ak-ft__h">Реквизиты</p>
+        <dl class="ak-ft__req">
+          <div><dt>Компания</dt><dd>{{COMPANY}}</dd></div>
+          <div><dt>ИНН / ОГРН</dt><dd>{{INN}} / {{OGRN}}</dd></div>
+          <div><dt>Офис</dt><dd>{{ADDRESS}}</dd></div>
+          <div><dt>Юридический адрес</dt><dd>{{LEGAL_ADDRESS}}</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="ak-ft__bottom">
+      <span>© {{YEAR}} {{COMPANY}}. Все права защищены.</span>
+      <a href="/privacy">Политика обработки персональных данных</a>
+    </div>
+    <p class="ak-ft__mark" aria-hidden="true">Аксера</p>
+  </div>
+</footer>

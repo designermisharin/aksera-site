@@ -1,0 +1,146 @@
+/* Единый стиль CTA-кнопок «Аксера».
+   В Тильде: Настройки сайта → Ещё → «HTML-код для вставки внутрь head», обернув в тег style.
+   Кнопке достаточно добавить класс ak-cta (основная) или ak-cta ak-cta--ghost (контурная). */
+
+.ak-cta.ak-cta.ak-cta {
+  --ak-cta-edge: #9C620C;
+  --ak-cta-glow: rgba(232, 160, 32, 0.4);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 44px;
+  min-height: 0;
+  margin: 0 0 2px;
+  padding: 0 24px 0 28px;
+  border: 0;
+  border-radius: 9999px;
+  overflow: hidden;
+  font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #1A1104;
+  background: linear-gradient(180deg, #F2B544 0%, #E8A020 55%, #DA9216 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(110, 62, 0, 0.3),
+    0 2px 0 var(--ak-cta-edge),
+    0 10px 22px -12px var(--ak-cta-glow);
+  transform: translateY(0);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.25s ease,
+    color 0.25s ease,
+    background 0.25s ease;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Блик, который проходит по кнопке при наведении */
+.ak-cta.ak-cta.ak-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -70%;
+  width: 45%;
+  inset-block: 0;
+  z-index: -1;
+  border-radius: 0;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-20deg);
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ak-cta.ak-cta.ak-cta::after { content: none; }
+
+.ak-cta.ak-cta.ak-cta > * { position: relative; }
+
+.ak-cta__arrow {
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ak-cta.ak-cta.ak-cta:hover {
+  color: #1A1104;
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(110, 62, 0, 0.3),
+    0 4px 0 var(--ak-cta-edge),
+    0 16px 30px -12px rgba(232, 160, 32, 0.6);
+}
+
+.ak-cta.ak-cta.ak-cta:hover::before { left: 125%; }
+.ak-cta.ak-cta.ak-cta:hover .ak-cta__arrow { transform: translateX(4px); }
+
+.ak-cta.ak-cta.ak-cta:active {
+  filter: brightness(0.98);
+  transform: translateY(1px);
+  transition-duration: 0.08s;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(110, 62, 0, 0.35),
+    0 0 0 var(--ak-cta-edge),
+    0 6px 14px -8px var(--ak-cta-glow);
+}
+
+.ak-cta.ak-cta.ak-cta:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 4px;
+}
+
+/* Контурная кнопка (в шапке): при наведении становится такой же, как основная */
+.ak-cta.ak-cta.ak-cta--ghost {
+  --ak-cta-edge: rgba(255, 255, 255, 0.14);
+  --ak-cta-glow: rgba(232, 160, 32, 0);
+  color: #FFFFFF;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 2px 0 var(--ak-cta-edge);
+}
+
+.ak-cta.ak-cta.ak-cta--ghost:hover {
+  --ak-cta-edge: #9C620C;
+  color: #1A1104;
+  background: linear-gradient(180deg, #F2B544 0%, #E8A020 55%, #DA9216 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(110, 62, 0, 0.3),
+    0 4px 0 var(--ak-cta-edge),
+    0 16px 30px -12px rgba(232, 160, 32, 0.6);
+}
+
+@media (max-width: 640px) {
+  .ak-cta.ak-cta.ak-cta {
+    height: auto;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 11px 20px 11px 24px;
+    font-size: 11px;
+    line-height: 1.3;
+    letter-spacing: 1px;
+    white-space: normal;
+    text-align: center;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-cta.ak-cta.ak-cta,
+  .ak-cta.ak-cta.ak-cta::before,
+  .ak-cta__arrow { transition: none; }
+  .ak-cta.ak-cta.ak-cta:hover,
+  .ak-cta.ak-cta.ak-cta:active { transform: none; }
+}

@@ -1,0 +1,1157 @@
+<meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Аксера — Перевозка негабаритных грузов и спецтехники</title>
+<script>
+  /* Ставим класс до первой отрисовки, чтобы не мигал контент до прелоадера */
+  (function () {
+    var root = document.documentElement;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen = false;
+    try { seen = sessionStorage.getItem('vb-n7x-loaded') === 'y'; } catch (e) {}
+    root.classList.add('vb-n7x-js');
+    if (reduce) root.classList.add('vb-n7x-still');
+    else if (seen) root.classList.add('vb-n7x-quick');
+  })();
+</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Golos+Text:wght@400;500;600&display=swap');
+
+  html, body { background: #000000; }
+
+  .vb-n7x,
+  .vb-n7x * { box-sizing: border-box; }
+  .vb-n7x input,
+  .vb-n7x textarea,
+  .vb-n7x select { font: inherit; }
+
+  .vb-n7x {
+    --vb-n7x-accent: #E8A020;
+    --vb-n7x-ease: cubic-bezier(0.77, 0, 0.18, 1);
+    --vb-n7x-out: cubic-bezier(0.22, 1, 0.36, 1);
+    background: #000000;
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Preloader ── */
+  .vb-n7x__loader { display: none; }
+
+  .vb-n7x-js .vb-n7x__loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #000000;
+    transition: background-color 0.01s linear 0.05s;
+  }
+
+  .vb-n7x-quick .vb-n7x__loader,
+  .vb-n7x-still .vb-n7x__loader { display: none; }
+
+  .vb-n7x__loader-mark {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(50% + 28px);
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 500;
+    font-size: clamp(56px, 11vw, 168px);
+    line-height: 1;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    text-transform: uppercase;
+    padding-left: 0.08em;
+  }
+
+  .vb-n7x__loader-mark span {
+    display: inline-block;
+    transform: translateY(105%);
+    animation: vb-n7x-rise 0.9s var(--vb-n7x-out) forwards;
+  }
+
+  .vb-n7x__loader-mark span:nth-child(2) { animation-delay: 0.06s; }
+  .vb-n7x__loader-mark span:nth-child(3) { animation-delay: 0.12s; }
+  .vb-n7x__loader-mark span:nth-child(4) { animation-delay: 0.18s; }
+  .vb-n7x__loader-mark span:nth-child(5) { animation-delay: 0.24s; }
+  .vb-n7x__loader-mark span:nth-child(6) { animation-delay: 0.30s; }
+
+  /* «Дорога»: тонкая линия по центру экрана, из неё потом раскрывается первый экран */
+  .vb-n7x__loader-road {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    top: 50%;
+    height: 1px;
+    background: #1f1f1f;
+  }
+
+  .vb-n7x__loader-bar {
+    position: absolute;
+    inset: 0;
+    background: var(--vb-n7x-accent);
+    transform-origin: left center;
+    transform: scaleX(0);
+    box-shadow: 0 0 18px rgba(232, 160, 32, 0.55);
+  }
+
+  .vb-n7x__loader-meta {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    top: calc(50% + 18px);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #666666;
+  }
+
+  .vb-n7x__loader-count { color: var(--vb-n7x-accent); font-variant-numeric: tabular-nums; }
+
+  .vb-n7x__loader.is-done { background-color: transparent; pointer-events: none; }
+
+  .vb-n7x__loader.is-done .vb-n7x__loader-mark span {
+    animation: none;
+    transform: translateY(-105%);
+    transition: transform 0.6s var(--vb-n7x-ease);
+  }
+
+  .vb-n7x__loader.is-done .vb-n7x__loader-meta {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .vb-n7x__loader.is-done .vb-n7x__loader-road {
+    background: transparent;
+    opacity: 0;
+    transition: opacity 0.4s ease 0.35s;
+  }
+
+  .vb-n7x-lock,
+  .vb-n7x-lock body { overflow: hidden !important; }
+
+  /* ── Nav ── */
+  .vb-n7x__nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 56px;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .vb-n7x__wordmark {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 6px;
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .vb-n7x__nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .vb-n7x__nav-link {
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #999999;
+    text-decoration: none;
+    padding: 8px 14px;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .vb-n7x__nav-link:hover { color: #ffffff; }
+  .vb-n7x__nav-link--active { color: var(--vb-n7x-accent); }
+
+  .vb-n7x__nav-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .vb-n7x__nav-phone.vb-n7x__nav-phone {
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 1.2px;
+    color: var(--vb-n7x-accent);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+  }
+
+  .vb-n7x__nav-phone.vb-n7x__nav-phone:hover { color: #ffffff; }
+
+  .vb-n7x__hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .vb-n7x__hamburger span {
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: #ffffff;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .vb-n7x__hamburger.is-open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .vb-n7x__hamburger.is-open span:nth-child(2) { opacity: 0; }
+  .vb-n7x__hamburger.is-open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  .vb-n7x__mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000000;
+    z-index: 50;
+    flex-direction: column;
+    padding: 56px 40px 48px;
+  }
+
+  .vb-n7x__mobile-menu.is-open { display: flex; }
+
+  .vb-n7x__mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 64px;
+  }
+
+  .vb-n7x__mobile-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    background: transparent;
+    border: 1px solid #262626;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s ease;
+  }
+
+  .vb-n7x__mobile-close:hover { border-color: var(--vb-n7x-accent); }
+
+  .vb-n7x__mobile-nav-link {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: #666666;
+    text-decoration: none;
+    line-height: 1.2;
+    padding: 16px 0;
+    border-bottom: 1px solid #141414;
+    display: block;
+    transition: color 0.15s ease;
+    text-transform: uppercase;
+  }
+
+  .vb-n7x__mobile-nav-link:hover { color: var(--vb-n7x-accent); }
+
+  /* ── Выпадающий список «Услуги» ── */
+  .vb-n7x__dd { position: relative; }
+
+  .vb-n7x__dd-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .vb-n7x__caret { transition: transform 0.25s var(--vb-n7x-out); }
+  .vb-n7x__dd.is-open .vb-n7x__dd-toggle { color: #ffffff; }
+  .vb-n7x__dd.is-open .vb-n7x__caret,
+  .vb-n7x__msub-toggle[aria-expanded="true"] .vb-n7x__caret { transform: rotate(180deg); }
+
+  .vb-n7x__dd-panel {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    width: 560px;
+    padding: 8px;
+    background: rgba(10, 10, 10, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid #262626;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -8px);
+    transition: opacity 0.25s ease, transform 0.25s var(--vb-n7x-out), visibility 0s linear 0.25s;
+  }
+
+  /* Мостик, чтобы курсор не терял меню на пути от пункта к панели */
+  .vb-n7x__dd-panel::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -14px;
+    height: 14px;
+  }
+
+  .vb-n7x__dd.is-open .vb-n7x__dd-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition: opacity 0.25s ease, transform 0.25s var(--vb-n7x-out), visibility 0s;
+  }
+
+  .vb-n7x__dd-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(5, auto);
+  }
+
+  .vb-n7x__dd-item {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 12px 16px;
+    text-decoration: none;
+    border-left: 1px solid transparent;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .vb-n7x__dd-item:hover,
+  .vb-n7x__dd-item:focus-visible {
+    background: #141414;
+    border-left-color: var(--vb-n7x-accent);
+    outline: none;
+  }
+
+  .vb-n7x__dd-num {
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0px;
+    color: var(--vb-n7x-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vb-n7x__dd-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: #e6e6e6;
+  }
+
+  .vb-n7x__dd-item:hover .vb-n7x__dd-name { color: #ffffff; }
+
+  .vb-n7x__dd-all {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding: 14px 16px 10px;
+    border-top: 1px solid #262626;
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #999999;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .vb-n7x__dd-all:hover { color: var(--vb-n7x-accent); }
+
+  /* Подменю в мобильном меню */
+  .vb-n7x__mobile-menu { overflow-y: auto; }
+
+  .vb-n7x__msub-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #141414;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .vb-n7x__msub-toggle[aria-expanded="true"] { color: var(--vb-n7x-accent); }
+  .vb-n7x__msub-toggle .vb-n7x__caret { width: 16px; height: 10px; }
+
+  .vb-n7x__msub-list {
+    display: grid;
+    padding: 8px 0 16px;
+    border-bottom: 1px solid #141414;
+  }
+
+  .vb-n7x__msub-list[hidden] { display: none; }
+
+  .vb-n7x__msub-item {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 10px 0;
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: #cccccc;
+    text-decoration: none;
+  }
+
+  .vb-n7x__msub-item:hover { color: #ffffff; }
+
+  /* ── Hero: сцена из слоёв ── */
+  .vb-n7x__hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 600px;
+    overflow: hidden;
+    background: #000000;
+  }
+
+  .vb-n7x__scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .vb-n7x-js .vb-n7x__scene { clip-path: inset(50% 0 50% 0); }
+  .vb-n7x-still .vb-n7x__scene,
+  .vb-n7x.is-revealed .vb-n7x__scene {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1.3s var(--vb-n7x-ease);
+  }
+  .vb-n7x-quick .vb-n7x.is-revealed .vb-n7x__scene { transition-duration: 0.9s; }
+
+  .vb-n7x__layer {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+
+  /* Запас по краям, чтобы при сдвиге фото не открывались края */
+  .vb-n7x__layer--bg { inset: -6%; }
+
+  .vb-n7x__photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 58%;
+  }
+
+  .vb-n7x-js .vb-n7x__photo {
+    transform: scale(1.35);
+    filter: blur(8px) brightness(0.5);
+  }
+
+  .vb-n7x-still .vb-n7x__photo,
+  .vb-n7x.is-revealed .vb-n7x__photo {
+    transform: scale(1);
+    filter: blur(0) brightness(1);
+    transition: transform 2.2s var(--vb-n7x-out), filter 1.6s ease;
+  }
+
+  .vb-n7x__overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(120% 80% at 70% 40%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.45) 100%),
+      linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 35%, rgba(0,0,0,0.75) 72%, rgba(0,0,0,0.97) 100%);
+  }
+
+  /* Дымка, которая сгущается при прокрутке */
+  .vb-n7x__haze {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #000000 0%, rgba(0,0,0,0.6) 45%, rgba(0,0,0,0) 100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .vb-n7x__dust {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .vb-n7x__grain {
+    position: absolute;
+    inset: -50%;
+    opacity: 0.07;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: vb-n7x-grain 0.8s steps(4) infinite;
+  }
+
+  @keyframes vb-n7x-grain {
+    0%   { transform: translate(0, 0); }
+    25%  { transform: translate(-3%, 2%); }
+    50%  { transform: translate(2%, -3%); }
+    75%  { transform: translate(-2%, -1%); }
+    100% { transform: translate(0, 0); }
+  }
+
+  /* ── Hero content ── */
+  .vb-n7x__content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0 48px 72px;
+    display: flex;
+    flex-direction: column;
+    will-change: transform, opacity;
+  }
+
+  .vb-n7x__content-left {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .vb-n7x__caption {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--vb-n7x-accent);
+    margin: 0 0 20px;
+  }
+
+  .vb-n7x__caption::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--vb-n7x-accent);
+  }
+
+  .vb-n7x__h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(44px, 7.6vw, 128px);
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: -0.005em;
+    color: #ffffff;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .vb-n7x__line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.04em;
+  }
+
+  .vb-n7x__line > span { display: block; }
+  .vb-n7x__line--accent > span { color: var(--vb-n7x-accent); }
+
+  .vb-n7x__sub {
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: clamp(11px, 1vw, 13px);
+    letter-spacing: 0.6px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: #cccccc;
+    text-transform: uppercase;
+    max-width: 760px;
+    margin: 24px 0 40px;
+  }
+
+  .vb-n7x__bottom-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .vb-n7x__btn { display: inline-flex; flex-shrink: 0; }
+
+  /* Кнопка в шапке компактнее остальных CTA */
+  .vb-n7x__nav .ak-cta.ak-cta.ak-cta--ghost { height: 36px; min-height: 0; padding: 0 20px; font-size: 11px; }
+
+  .vb-n7x__content-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .vb-n7x__stats {
+    display: flex;
+    align-items: flex-start;
+    border-top: 1px solid #262626;
+    padding-top: 28px;
+  }
+
+  .vb-n7x__stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 24px;
+    border-right: 1px solid #262626;
+  }
+
+  .vb-n7x__stat:first-child { padding-left: 0; }
+  .vb-n7x__stat:last-child { border-right: none; padding-right: 0; }
+
+  .vb-n7x__stat-value {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(26px, 2.6vw, 40px);
+    font-weight: 500;
+    line-height: 1;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vb-n7x__stat-label {
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: #8a8a8a;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  /* Подсказка «листайте» */
+  .vb-n7x__scroll {
+    position: absolute;
+    right: 48px;
+    bottom: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8a8a8a;
+    writing-mode: vertical-rl;
+    display: none;
+  }
+
+  .vb-n7x__scroll::after {
+    content: '';
+    width: 1px;
+    height: 56px;
+    background: linear-gradient(to bottom, var(--vb-n7x-accent) 0%, var(--vb-n7x-accent) 50%, rgba(232,160,32,0) 50%);
+    background-size: 1px 200%;
+    animation: vb-n7x-scroll 1.8s var(--vb-n7x-ease) infinite;
+  }
+
+  @keyframes vb-n7x-scroll {
+    from { background-position: 0 100%; }
+    to   { background-position: 0 -100%; }
+  }
+
+  /* Появление контента после раскрытия сцены */
+  .vb-n7x-js .vb-n7x__line > span { transform: translateY(110%); }
+  .vb-n7x-js .vb-n7x__caption,
+  .vb-n7x-js .vb-n7x__sub,
+  .vb-n7x-js .vb-n7x__btn,
+  .vb-n7x-js .vb-n7x__stats { opacity: 0; transform: translateY(24px); }
+  .vb-n7x-js .vb-n7x__nav { opacity: 0; transform: translateY(-100%); }
+
+  .vb-n7x-still .vb-n7x__line > span,
+  .vb-n7x-still .vb-n7x__caption,
+  .vb-n7x-still .vb-n7x__sub,
+  .vb-n7x-still .vb-n7x__btn,
+  .vb-n7x-still .vb-n7x__stats,
+  .vb-n7x-still .vb-n7x__nav,
+  .vb-n7x.is-revealed .vb-n7x__line > span,
+  .vb-n7x.is-revealed .vb-n7x__caption,
+  .vb-n7x.is-revealed .vb-n7x__sub,
+  .vb-n7x.is-revealed .vb-n7x__btn,
+  .vb-n7x.is-revealed .vb-n7x__stats,
+  .vb-n7x.is-revealed .vb-n7x__nav {
+    opacity: 1;
+    transform: none;
+  }
+
+  .vb-n7x.is-revealed .vb-n7x__line > span { transition: transform 1.1s var(--vb-n7x-out); }
+  .vb-n7x.is-revealed .vb-n7x__line:nth-child(1) > span { transition-delay: 0.55s; }
+  .vb-n7x.is-revealed .vb-n7x__line:nth-child(2) > span { transition-delay: 0.65s; }
+  .vb-n7x.is-revealed .vb-n7x__caption { transition: opacity 0.8s ease 0.45s, transform 0.8s var(--vb-n7x-out) 0.45s; }
+  .vb-n7x.is-revealed .vb-n7x__sub { transition: opacity 0.8s ease 0.8s, transform 0.8s var(--vb-n7x-out) 0.8s; }
+  .vb-n7x.is-revealed .vb-n7x__btn { transition: opacity 0.8s ease 0.9s, transform 0.8s var(--vb-n7x-out) 0.9s; }
+  .vb-n7x.is-revealed .vb-n7x__stats { transition: opacity 0.8s ease 1s, transform 0.8s var(--vb-n7x-out) 1s; }
+  .vb-n7x.is-revealed .vb-n7x__nav { transition: opacity 0.8s ease 0.9s, transform 0.8s var(--vb-n7x-out) 0.9s; }
+
+  /* ── Ticker ── */
+  .vb-n7x__ticker-wrap {
+    background: #000000;
+    border-top: 1px solid #141414;
+    overflow: hidden;
+    padding: 16px 0;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .vb-n7x__ticker {
+    display: flex;
+    white-space: nowrap;
+    width: max-content;
+    animation: vb-n7x-ticker 28s linear infinite;
+  }
+
+  .vb-n7x__ticker-inner { display: flex; flex-shrink: 0; }
+
+  .vb-n7x__ticker-item {
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #666666;
+    padding: 0 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 32px;
+    white-space: nowrap;
+  }
+
+  .vb-n7x__ticker-item::after {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    background: var(--vb-n7x-accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  @keyframes vb-n7x-ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  @keyframes vb-n7x-rise {
+    to { transform: translateY(0); }
+  }
+
+  /* ── Responsive ── */
+  @media (min-width: 1101px) {
+    .vb-n7x__scroll { display: flex; }
+    .vb-n7x__bottom-row { padding-right: 56px; }
+  }
+
+  @media (max-width: 1100px) {
+    .vb-n7x__nav-links { display: none; }
+    .vb-n7x__hamburger { display: flex; }
+    .vb-n7x__nav-phone { display: none; }
+  }
+
+  @media (max-width: 900px) {
+    .vb-n7x__content { padding: 0 32px 56px; }
+    .vb-n7x__bottom-row { flex-direction: column; align-items: flex-start; gap: 28px; }
+    .vb-n7x__content-right { width: 100%; }
+  }
+
+  @media (max-width: 640px) {
+    .vb-n7x__nav { padding: 0 20px; }
+    .vb-n7x__nav .vb-n7x__nav-cta.ak-cta.ak-cta { display: none; }
+    .vb-n7x__loader-road,
+    .vb-n7x__loader-meta { left: 20px; right: 20px; }
+    .vb-n7x__content { padding: 0 20px 28px; }
+    .vb-n7x__caption { margin-bottom: 12px; font-size: 10px; }
+    .vb-n7x__caption::before { width: 24px; }
+    .vb-n7x__h1 { font-size: clamp(36px, 11vw, 52px); line-height: 1; }
+    .vb-n7x__sub { font-size: 11px; letter-spacing: 0.5px; line-height: 1.7; margin: 16px 0 22px; }
+    .vb-n7x__bottom-row { gap: 20px; }
+    .vb-n7x__mobile-menu { padding: 56px 24px 48px; }
+    .vb-n7x__stats { padding-top: 16px; }
+    .vb-n7x__stat { gap: 4px; padding: 0 10px; }
+    .vb-n7x__stat-value { font-size: clamp(20px, 6vw, 26px); }
+    .vb-n7x__stat-label { font-size: 9px; letter-spacing: 1px; line-height: 1.4; white-space: normal; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vb-n7x__ticker,
+    .vb-n7x__grain,
+    .vb-n7x__scroll::after { animation: none; }
+  }
+</style>
+<section class="vb-n7x" data-section-name="Главный блок" aria-labelledby="vb-n7x-heading" data-vibeblock-unique-section="yes">
+  <!-- ── Preloader ── -->
+  <div class="vb-n7x__loader" aria-hidden="true">
+    <div class="vb-n7x__loader-mark"><span>А</span><span>К</span><span>С</span><span>Е</span><span>Р</span><span>А</span></div>
+    <div class="vb-n7x__loader-road"><span class="vb-n7x__loader-bar"></span></div>
+    <div class="vb-n7x__loader-meta"><span>Прокладываем маршрут</span><span class="vb-n7x__loader-count">000</span></div>
+  </div>
+
+  <!-- ── Navigation ── -->
+  <nav class="vb-n7x__nav" aria-label="Основная навигация">
+    <a href="/" class="vb-n7x__wordmark" aria-label="Аксера — на главную">АКСЕРА</a>
+    <div class="vb-n7x__nav-links">
+      <a href="/" class="vb-n7x__nav-link vb-n7x__nav-link--active">Главная</a>
+      <div class="vb-n7x__dd">
+        <button type="button" class="vb-n7x__nav-link vb-n7x__dd-toggle" aria-expanded="false" aria-controls="vb-n7x-services">Услуги <svg class="vb-n7x__caret" width="9" height="6" viewBox="0 0 9 6" fill="none" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" stroke="currentColor" stroke-width="1.2"></path></svg></button>
+        <div class="vb-n7x__dd-panel" id="vb-n7x-services" role="menu" aria-label="Услуги">
+          <div class="vb-n7x__dd-grid"><a href="/uslugi#ekskavator" class="vb-n7x__dd-item" role="menuitem"><span class="vb-n7x__dd-num">01</span><span class="vb-n7x__dd-name">Экскаватор</span></a><a href="/uslugi#buldozer" class="vb-n7x__dd-item" role="menuitem"><span class="vb-n7x__dd-num">02</span><span class="vb-n7x__dd-name">Бульдозер</span></a><a href="/uslugi#burovaya" class="vb-n7x__dd-item" role="menuitem"><span class="vb-n7x__dd-num">03</span><span class="vb-n7x__dd-name">Буровая установка</span></a><a href="/uslugi#avtokran" class="vb-n7x__dd-item" role="menuitem"><span class="vb-n7x__dd-num">04</span><span class="vb-n7x__dd-name">Автокран</span></a><a href="/uslugi#emkosti" class="vb-n7x__dd-item" role="menuitem"><span class="vb-n7x__dd-num">05</span><span class="vb-n7x__dd-name">Ёмкости</span></a><a href="/uslugi#oborudovanie" class="vb-n7x__dd-item" role="menuitem"><span class="vb-n7x__dd-num">06</span><span class="vb-n7x__dd-name">Оборудование</span></a><a href="/uslugi#konteynery" class="vb-n7x__dd-item" role="menuitem"><span class="vb-n7x__dd-num">07</span><span class="vb-n7x__dd-name">Контейнеры</span></a><a href="/uslugi#moduli" class="vb-n7x__dd-item" role="menuitem"><span class="vb-n7x__dd-num">08</span><span class="vb-n7x__dd-name">Модули</span></a><a href="/uslugi#truby" class="vb-n7x__dd-item" role="menuitem"><span class="vb-n7x__dd-num">09</span><span class="vb-n7x__dd-name">Трубы</span></a><a href="/uslugi#selhoztehnika" class="vb-n7x__dd-item" role="menuitem"><span class="vb-n7x__dd-num">10</span><span class="vb-n7x__dd-name">Сельхозтехника</span></a></div>
+          <a href="/uslugi" class="vb-n7x__dd-all">Все услуги · 18 направлений <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a href="/proekty" class="vb-n7x__nav-link">Проекты</a>
+      <a href="/o-kompanii" class="vb-n7x__nav-link">О компании</a>
+      <a href="#contacts" class="vb-n7x__nav-link">Контакты</a>
+    </div>
+    <div class="vb-n7x__nav-right">
+      <a href="tel:88004442240" class="vb-n7x__nav-phone">8 800 444-22-40</a>
+      <a href="#quiz" class="vb-n7x__nav-cta ak-cta ak-cta--ghost" id="vb-n7x-order">Заказать</a>
+      <button class="vb-n7x__hamburger" aria-label="Открыть меню" aria-expanded="false" aria-controls="vb-n7x-mobile-menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- ── Mobile menu ── -->
+  <div class="vb-n7x__mobile-menu" id="vb-n7x-mobile-menu" role="dialog" aria-modal="true" aria-label="Навигация">
+    <div class="vb-n7x__mobile-header">
+      <a href="/" class="vb-n7x__wordmark">АКСЕРА</a>
+      <button class="vb-n7x__mobile-close" aria-label="Закрыть меню">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"></path></svg>
+      </button>
+    </div>
+    <a href="/" class="vb-n7x__mobile-nav-link">Главная</a>
+    <div class="vb-n7x__msub">
+      <button type="button" class="vb-n7x__mobile-nav-link vb-n7x__msub-toggle" aria-expanded="false" aria-controls="vb-n7x-msub">Услуги <svg class="vb-n7x__caret" width="9" height="6" viewBox="0 0 9 6" fill="none" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" stroke="currentColor" stroke-width="1.2"></path></svg></button>
+      <div class="vb-n7x__msub-list" id="vb-n7x-msub" hidden><a href="/uslugi#ekskavator" class="vb-n7x__msub-item"><span class="vb-n7x__dd-num">01</span>Экскаватор</a><a href="/uslugi#buldozer" class="vb-n7x__msub-item"><span class="vb-n7x__dd-num">02</span>Бульдозер</a><a href="/uslugi#burovaya" class="vb-n7x__msub-item"><span class="vb-n7x__dd-num">03</span>Буровая установка</a><a href="/uslugi#avtokran" class="vb-n7x__msub-item"><span class="vb-n7x__dd-num">04</span>Автокран</a><a href="/uslugi#emkosti" class="vb-n7x__msub-item"><span class="vb-n7x__dd-num">05</span>Ёмкости</a><a href="/uslugi#oborudovanie" class="vb-n7x__msub-item"><span class="vb-n7x__dd-num">06</span>Оборудование</a><a href="/uslugi#konteynery" class="vb-n7x__msub-item"><span class="vb-n7x__dd-num">07</span>Контейнеры</a><a href="/uslugi#moduli" class="vb-n7x__msub-item"><span class="vb-n7x__dd-num">08</span>Модули</a><a href="/uslugi#truby" class="vb-n7x__msub-item"><span class="vb-n7x__dd-num">09</span>Трубы</a><a href="/uslugi#selhoztehnika" class="vb-n7x__msub-item"><span class="vb-n7x__dd-num">10</span>Сельхозтехника</a></div>
+    </div>
+    <a href="/proekty" class="vb-n7x__mobile-nav-link">Проекты</a>
+    <a href="/o-kompanii" class="vb-n7x__mobile-nav-link">О компании</a>
+    <a href="#contacts" class="vb-n7x__mobile-nav-link">Контакты</a>
+  </div>
+
+  <!-- ── Hero ── -->
+  <div class="vb-n7x__hero">
+    <div class="vb-n7x__scene">
+      <div class="vb-n7x__layer vb-n7x__layer--bg" data-depth="1">
+        <img class="vb-n7x__photo" src="images/tild3033-6132-4664-b463-333833356663__photo-1629238195855-.jpg" alt="Колонна спецтранспорта на трассе, вид сверху" loading="eager" fetchpriority="high">
+      </div>
+      <div class="vb-n7x__overlay" aria-hidden="true"></div>
+      <canvas class="vb-n7x__dust" aria-hidden="true"></canvas>
+      <div class="vb-n7x__haze" aria-hidden="true"></div>
+      <div class="vb-n7x__grain" aria-hidden="true"></div>
+    </div>
+
+    <div class="vb-n7x__content">
+      <div class="vb-n7x__content-left">
+        <p class="vb-n7x__caption">Специализированные грузоперевозки</p>
+        <h1 class="vb-n7x__h1" id="vb-n7x-heading">
+          <span class="vb-n7x__line"><span>Перевозка спецтехники</span></span>
+          <span class="vb-n7x__line vb-n7x__line--accent"><span>и негабаритных грузов</span></span>
+        </h1>
+        <p class="vb-n7x__sub">Предоставим транспорт в кратчайшие сроки, оформим все документы и разрешения, сопроводим груз от погрузки до сдачи. Окончательный расчёт — только когда груз доставлен.</p>
+      </div>
+      <div class="vb-n7x__bottom-row">
+        <span class="vb-n7x__btn"><a href="#quiz" class="ak-cta"><span>Заказать перевозку</span><svg class="ak-cta__arrow" width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M8.5 1.5 12.5 5 8.5 8.5" stroke="currentColor" stroke-width="1.4"></path></svg></a></span>
+        <div class="vb-n7x__content-right">
+          <div class="vb-n7x__stats" role="list" aria-label="Показатели компании">
+            <div class="vb-n7x__stat" role="listitem"><span class="vb-n7x__stat-value" data-count="500" data-suffix="+">500+</span><span class="vb-n7x__stat-label">проверенных ТС</span></div>
+            <div class="vb-n7x__stat" role="listitem"><span class="vb-n7x__stat-value" data-count="2000" data-suffix="+">2000+</span><span class="vb-n7x__stat-label">выполненных перевозок</span></div>
+            <div class="vb-n7x__stat" role="listitem"><span class="vb-n7x__stat-value" data-count="15" data-suffix="+">15+</span><span class="vb-n7x__stat-label">лет опыта работы</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vb-n7x__scroll" aria-hidden="true">Листайте</div>
+  </div>
+
+  <!-- ── Ticker ── -->
+  <div class="vb-n7x__ticker-wrap" aria-hidden="true">
+    <div class="vb-n7x__ticker">
+      <div class="vb-n7x__ticker-inner">
+        <span class="vb-n7x__ticker-item">Перевозка негабаритных грузов</span>
+        <span class="vb-n7x__ticker-item">Транспортировка спецтехники</span>
+        <span class="vb-n7x__ticker-item">Оформление разрешений</span>
+        <span class="vb-n7x__ticker-item">Сопровождение грузов</span>
+        <span class="vb-n7x__ticker-item">Постоплата после доставки</span>
+        <span class="vb-n7x__ticker-item">Работаем по всей России</span>
+      </div>
+      <div class="vb-n7x__ticker-inner">
+        <span class="vb-n7x__ticker-item">Перевозка негабаритных грузов</span>
+        <span class="vb-n7x__ticker-item">Транспортировка спецтехники</span>
+        <span class="vb-n7x__ticker-item">Оформление разрешений</span>
+        <span class="vb-n7x__ticker-item">Сопровождение грузов</span>
+        <span class="vb-n7x__ticker-item">Постоплата после доставки</span>
+        <span class="vb-n7x__ticker-item">Работаем по всей России</span>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var root = document.documentElement;
+  var section = document.querySelector('.vb-n7x');
+  if (!section) return;
+
+  /* ── Mobile menu ── */
+  var hamburger = section.querySelector('.vb-n7x__hamburger');
+  var mobileMenu = document.getElementById('vb-n7x-mobile-menu');
+  var mobileClose = section.querySelector('.vb-n7x__mobile-close');
+  var mobileLinks = section.querySelectorAll('a.vb-n7x__mobile-nav-link');
+
+  function openMenu() {
+    mobileMenu.classList.add('is-open');
+    hamburger.classList.add('is-open');
+    hamburger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    mobileMenu.classList.remove('is-open');
+    hamburger.classList.remove('is-open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  if (hamburger && mobileMenu) hamburger.addEventListener('click', openMenu);
+  if (mobileClose && mobileMenu) mobileClose.addEventListener('click', closeMenu);
+  mobileLinks.forEach(function (link) { link.addEventListener('click', closeMenu); });
+  section.querySelectorAll('.vb-n7x__msub-item').forEach(function (link) { link.addEventListener('click', closeMenu); });
+
+  /* ── Мобильное подменю «Услуги» ── */
+  var msubToggle = section.querySelector('.vb-n7x__msub-toggle');
+  var msubList = document.getElementById('vb-n7x-msub');
+  if (msubToggle && msubList) {
+    msubToggle.addEventListener('click', function () {
+      var open = msubToggle.getAttribute('aria-expanded') !== 'true';
+      msubToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      msubList.hidden = !open;
+    });
+  }
+
+  /* ── Выпадающий список «Услуги»: наведение, клик, Esc ── */
+  var dd = section.querySelector('.vb-n7x__dd');
+  if (dd) {
+    var ddToggle = dd.querySelector('.vb-n7x__dd-toggle');
+    var ddTimer;
+    var setDd = function (open) {
+      clearTimeout(ddTimer);
+      dd.classList.toggle('is-open', open);
+      ddToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    var hover = window.matchMedia('(hover: hover)').matches;
+    if (hover) {
+      dd.addEventListener('mouseenter', function () { setDd(true); });
+      dd.addEventListener('mouseleave', function () { ddTimer = setTimeout(function () { setDd(false); }, 180); });
+    }
+    ddToggle.addEventListener('click', function () { setDd(hover ? true : !dd.classList.contains('is-open')); });
+    dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget)) setDd(false); });
+    dd.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setDd(false); }); });
+    document.addEventListener('click', function (e) { if (!dd.contains(e.target)) setDd(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dd.classList.contains('is-open')) { setDd(false); ddToggle.focus(); }
+    });
+  }
+
+  var still = root.classList.contains('vb-n7x-still');
+  var quick = root.classList.contains('vb-n7x-quick');
+
+  /* ── Счётчики в цифрах ── */
+  function countUp() {
+    if (still) return;
+    section.querySelectorAll('[data-count]').forEach(function (el) {
+      var target = +el.getAttribute('data-count');
+      var suffix = el.getAttribute('data-suffix') || '';
+      var start = performance.now() + 1000;
+      var dur = 1600;
+      el.textContent = '0' + suffix;
+      requestAnimationFrame(function step(now) {
+        var t = Math.min(1, Math.max(0, (now - start) / dur));
+        el.textContent = Math.round(target * (1 - Math.pow(1 - t, 4))) + suffix;
+        if (t < 1) requestAnimationFrame(step);
+      });
+    });
+  }
+
+  function reveal() {
+    section.classList.add('is-revealed');
+    countUp();
+    try { sessionStorage.setItem('vb-n7x-loaded', 'y'); } catch (e) {}
+  }
+
+  /* ── Прелоадер: реальная загрузка фото и шрифтов + минимальное время ── */
+  var loader = section.querySelector('.vb-n7x__loader');
+  var photo = section.querySelector('.vb-n7x__photo');
+
+  if (still) {
+    if (loader) loader.remove();
+  } else if (quick) {
+    if (loader) loader.remove();
+    requestAnimationFrame(function () { requestAnimationFrame(reveal); });
+  } else {
+    root.classList.add('vb-n7x-lock');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+
+    var bar = loader.querySelector('.vb-n7x__loader-bar');
+    var count = loader.querySelector('.vb-n7x__loader-count');
+    var parts = { photo: 0, fonts: 0 };
+    var shown = 0;
+    var t0 = performance.now();
+    var MIN = 1600, MAX = 6000;
+
+    function photoDone() { parts.photo = 1; }
+    if (photo.complete && photo.naturalWidth) photoDone();
+    else { photo.addEventListener('load', photoDone); photo.addEventListener('error', photoDone); }
+
+    if (document.fonts && document.fonts.ready) {
+      Promise.all([
+        document.fonts.load('500 1em Oswald'),
+        document.fonts.load('400 1em "Golos Text"')
+      ]).then(function () { parts.fonts = 1; }, function () { parts.fonts = 1; });
+    } else parts.fonts = 1;
+
+    (function frame(now) {
+      var elapsed = now - t0;
+      var real = (parts.photo * 0.7 + parts.fonts * 0.3);
+      var timeCap = Math.min(1, elapsed / MIN);
+      var target = elapsed > MAX ? 1 : Math.min(real, timeCap);
+      if (target < 0.9) target = Math.max(target, Math.min(0.9, timeCap * 0.9));
+      shown += (target - shown) * 0.12;
+      if (target === 1 && 1 - shown < 0.01) shown = 1;
+      bar.style.transform = 'scaleX(' + shown.toFixed(4) + ')';
+      count.textContent = ('00' + Math.round(shown * 100)).slice(-3);
+      if (shown < 1) return requestAnimationFrame(frame);
+
+      setTimeout(function () {
+        loader.classList.add('is-done');
+        root.classList.remove('vb-n7x-lock');
+        reveal();
+        setTimeout(function () { loader.remove(); }, 1600);
+      }, 180);
+    })(t0);
+  }
+
+  if (still) return;
+
+  /* ── Глубина: слои двигаются с разной скоростью от мыши и прокрутки ── */
+  var hero = section.querySelector('.vb-n7x__hero');
+  var bg = section.querySelector('.vb-n7x__layer--bg');
+  var content = section.querySelector('.vb-n7x__content');
+  var haze = section.querySelector('.vb-n7x__haze');
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  var mx = 0, my = 0, cx = 0, cy = 0;
+  var visible = true;
+
+  if (fine) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      mx = (e.clientX - r.left) / r.width - 0.5;
+      my = (e.clientY - r.top) / r.height - 0.5;
+    });
+    hero.addEventListener('pointerleave', function () { mx = 0; my = 0; });
+  }
+
+  /* ── Пыль в воздухе: частицы на разной «глубине» ── */
+  var canvas = section.querySelector('.vb-n7x__dust');
+  var ctx = canvas.getContext('2d');
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0, motes = [];
+
+  function resize() {
+    W = hero.clientWidth; H = hero.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(90, W * H / 16000));
+    motes = [];
+    for (var i = 0; i < n; i++) {
+      var z = Math.random();
+      motes.push({
+        x: Math.random() * W, y: Math.random() * H, z: z,
+        r: 0.4 + z * 1.8,
+        vx: (0.05 + z * 0.25) * (Math.random() < 0.5 ? 1 : 0.6),
+        vy: -(0.02 + z * 0.12),
+        a: 0.12 + z * 0.45,
+        warm: Math.random() < 0.35
+      });
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }).observe(hero);
+  }
+
+  (function loop() {
+    requestAnimationFrame(loop);
+    if (!visible || document.hidden) return;
+
+    cx += (mx - cx) * 0.06;
+    cy += (my - cy) * 0.06;
+
+    var h = hero.offsetHeight || 1;
+    var p = Math.min(1, Math.max(0, window.scrollY / h));
+
+    bg.style.transform = 'translate3d(' + (cx * -18) + 'px,' + (cy * -12 + p * h * 0.28) + 'px,0) scale(' + (1 + p * 0.08) + ')';
+    content.style.transform = 'translate3d(' + (cx * 10) + 'px,' + (cy * 6 - p * h * 0.1) + 'px,0)';
+    content.style.opacity = Math.max(0, 1 - p * 2).toFixed(3);
+    haze.style.opacity = Math.min(1, p * 1.4).toFixed(3);
+
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < motes.length; i++) {
+      var m = motes[i];
+      m.x += m.vx; m.y += m.vy;
+      if (m.x > W + 10) m.x = -10;
+      if (m.y < -10) m.y = H + 10;
+      var x = m.x + cx * -60 * m.z;
+      var y = m.y + cy * -40 * m.z - p * h * 0.3 * m.z;
+      ctx.beginPath();
+      ctx.arc(x, y, m.r, 0, 6.2832);
+      ctx.fillStyle = m.warm ? 'rgba(232,160,32,' + (m.a * 0.8) + ')' : 'rgba(255,240,220,' + m.a + ')';
+      ctx.fill();
+    }
+  })();
+
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) { root.classList.remove('vb-n7x-lock'); section.classList.add('is-revealed'); }
+  });
+})();
+</script>

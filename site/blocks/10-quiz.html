@@ -1,0 +1,510 @@
+<!-- Квиз «Рассчитайте стоимость перевозки». Значения в {{…}} подставляет сборка.
+     Отправка: укажите адрес обработчика в атрибуте data-endpoint у формы (POST, JSON).
+     Без адреса форма только показывает подтверждение и генерирует событие ak:quiz-submit. -->
+<style>
+  .ak-qz__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .ak-qz__aside { position: sticky; top: 96px; }
+  .ak-qz__aside .ak-lead { margin-top: 24px; }
+
+  .ak-qz__perks {
+    display: grid;
+    gap: 0;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ak-line);
+  }
+
+  .ak-qz__perks li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--ak-line);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ak-body);
+  }
+
+  .ak-qz__perks span {
+    font-size: 11px;
+    line-height: 22px;
+    letter-spacing: 1px;
+    color: var(--ak-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ak-qz__call { margin-top: 32px; font-size: 14px; color: var(--ak-muted); }
+  .ak-qz__call a {
+    display: inline-block;
+    margin-top: 6px;
+    font-family: var(--ak-display);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--ak-ink);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .ak-qz__call a:hover { color: var(--ak-accent); }
+
+  /* Карточка квиза */
+  .ak-qz__card {
+    position: relative;
+    padding: clamp(24px, 3.4vw, 48px);
+    background: linear-gradient(180deg, #0E0E0E 0%, #080808 100%);
+    border: 1px solid var(--ak-line);
+  }
+
+  .ak-qz__card::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    top: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--ak-accent) 0%, rgba(232, 160, 32, 0) 70%);
+  }
+
+  /* Прогресс — «дорога» с точками этапов */
+  .ak-qz__road { position: relative; margin: 0 0 40px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); }
+  .ak-qz__road::before,
+  .ak-qz__road::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 6px;
+    height: 1px;
+    background: var(--ak-line);
+  }
+  .ak-qz__road::after {
+    right: auto;
+    width: calc((100% - 12px) * var(--ak-qz-p, 0));
+    background: var(--ak-accent);
+    box-shadow: 0 0 12px rgba(232, 160, 32, 0.6);
+    transition: width 0.6s var(--ak-ease);
+  }
+
+  .ak-qz__road li { position: relative; z-index: 1; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #5C5C5C; transition: color 0.3s ease; }
+  .ak-qz__road li:last-child { text-align: right; }
+  .ak-qz__road li:not(:first-child):not(:last-child) { text-align: center; }
+
+  .ak-qz__road i {
+    display: block;
+    width: 13px;
+    height: 13px;
+    margin-bottom: 12px;
+    border: 1px solid #3A3A3A;
+    border-radius: 50%;
+    background: #000000;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .ak-qz__road li:not(:first-child):not(:last-child) i { margin-inline: auto; }
+  .ak-qz__road li:last-child i { margin-left: auto; }
+  .ak-qz__road li.is-done,
+  .ak-qz__road li.is-current { color: #CCCCCC; }
+  .ak-qz__road li.is-done i { background: var(--ak-accent); border-color: var(--ak-accent); }
+  .ak-qz__road li.is-current i { border-color: var(--ak-accent); box-shadow: 0 0 0 4px rgba(232, 160, 32, 0.18); }
+
+  .ak-qz__step { display: none; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .ak-qz__step.is-active { display: block; animation: ak-qz-in 0.5s var(--ak-out) both; }
+
+  @keyframes ak-qz-in {
+    from { opacity: 0; transform: translateX(16px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .ak-qz__count { margin: 0 0 10px; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ak-accent); }
+
+  .ak-qz__q {
+    display: block;
+    margin: 0 0 28px;
+    padding: 0;
+    font-family: var(--ak-display);
+    font-size: clamp(24px, 2.2vw, 32px);
+    font-weight: 500;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--ak-ink);
+  }
+
+  .ak-qz__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+  .ak-qz__tile { position: relative; display: block; cursor: pointer; }
+  .ak-qz__tile input { position: absolute; opacity: 0; pointer-events: none; }
+
+  .ak-qz__tile span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 14px 16px;
+    border: 1px solid var(--ak-line);
+    background: #0B0B0B;
+    font-size: 15px;
+    line-height: 1.3;
+    color: var(--ak-body);
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+
+  .ak-qz__tile span::before {
+    content: '';
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border: 1px solid #4D4D4D;
+    border-radius: 50%;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .ak-qz__tile:hover span { border-color: #4D4D4D; color: #FFFFFF; }
+  .ak-qz__tile input:checked + span { border-color: var(--ak-accent); background: rgba(232, 160, 32, 0.07); color: #FFFFFF; }
+  .ak-qz__tile input:checked + span::before { border-color: var(--ak-accent); background: var(--ak-accent); box-shadow: inset 0 0 0 3px #0B0B0B; }
+  .ak-qz__tile input:focus-visible + span { outline: 1px solid var(--ak-accent); outline-offset: 2px; }
+
+  .ak-qz__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .ak-qz__fields--1 { grid-template-columns: 1fr; }
+  .ak-qz__fields + .ak-qz__fields,
+  .ak-qz__tiles + .ak-qz__fields,
+  .ak-qz__fields + .ak-qz__tiles { margin-top: 16px; }
+
+  .ak-qz__field { display: grid; gap: 8px; min-width: 0; }
+  .ak-qz__field--wide { grid-column: 1 / -1; }
+
+  .ak-qz__label { font-size: 12px; letter-spacing: 0.4px; color: var(--ak-muted); }
+
+  .ak-qz__input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid var(--ak-line);
+    border-radius: 0;
+    background: #0B0B0B;
+    color: #FFFFFF;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    color-scheme: dark;
+  }
+
+  textarea.ak-qz__input { height: 96px; padding: 14px 16px; resize: vertical; }
+  .ak-qz__input::placeholder { color: #5C5C5C; }
+  .ak-qz__input:hover { border-color: #3A3A3A; }
+  .ak-qz__input:focus { border-color: var(--ak-accent); background: #0E0E0E; }
+  .ak-qz__input[aria-invalid="true"] { border-color: #D9534F; }
+
+  .ak-qz__check { display: flex; align-items: flex-start; gap: 12px; margin-top: 20px; font-size: 14px; line-height: 1.5; color: var(--ak-body); cursor: pointer; }
+  .ak-qz__check input { appearance: none; flex-shrink: 0; width: 18px; height: 18px; margin: 1px 0 0; border: 1px solid #4D4D4D; background: #0B0B0B; cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease; }
+  .ak-qz__check input:checked { border-color: var(--ak-accent); background: var(--ak-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / 11px no-repeat; }
+  .ak-qz__check input:focus-visible { outline: 1px solid var(--ak-accent); outline-offset: 2px; }
+  .ak-qz__check input[aria-invalid="true"] { border-color: #D9534F; }
+  .ak-qz__check a { color: var(--ak-accent); }
+
+  .ak-qz__error { min-height: 20px; margin: 16px 0 0; font-size: 13px; color: #E57373; }
+
+  .ak-qz__nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--ak-line); }
+
+  .ak-qz__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border: 0;
+    background: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--ak-muted);
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  .ak-qz__back:hover { color: #FFFFFF; }
+  .ak-qz__back[hidden] { display: none; }
+  .ak-qz__back:focus-visible { outline: 1px solid var(--ak-accent); outline-offset: 4px; }
+  .ak-qz__nav .ak-cta { margin-left: auto; }
+
+  .ak-qz__done { display: none; text-align: left; }
+  .ak-qz__done.is-active { display: block; animation: ak-qz-in 0.5s var(--ak-out) both; }
+  .ak-qz__done-mark {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 28px;
+    border-radius: 50%;
+    background: var(--ak-accent);
+    color: #1A1104;
+    box-shadow: 0 0 0 8px rgba(232, 160, 32, 0.14);
+  }
+  .ak-qz__done p { margin: 0; max-width: 46ch; font-size: 16px; line-height: 1.6; color: var(--ak-body); }
+  .ak-qz__done .ak-qz__q { margin-bottom: 16px; }
+  .ak-qz__done .ak-link { margin-top: 28px; }
+
+  @media (max-width: 1000px) {
+    .ak-qz__grid { grid-template-columns: 1fr; }
+    .ak-qz__aside { position: static; }
+  }
+
+  @media (max-width: 640px) {
+    .ak-qz__tiles,
+    .ak-qz__fields { grid-template-columns: 1fr; }
+    .ak-qz__fields--2m { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ak-qz__road li { font-size: 0; }
+    .ak-qz__road li.is-current { font-size: 9px; }
+    .ak-qz__nav .ak-cta { flex: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ak-qz__step.is-active, .ak-qz__done.is-active { animation: none; }
+  }
+</style>
+<section class="ak-sec ak-sec--line ak-qz" id="quiz" aria-labelledby="ak-qz-title">
+  <div class="ak-wrap ak-qz__grid">
+    <div class="ak-qz__aside" data-ak-reveal>
+      <p class="ak-eyebrow">{{QUIZ_EYEBROW}}</p>
+      <h2 class="ak-h2" id="ak-qz-title">{{QUIZ_TITLE}}</h2>
+      <p class="ak-lead">{{QUIZ_SUB}}</p>
+      <ul class="ak-qz__perks">
+        <li><span>01</span>Расчёт с учётом разрешений, маршрута и сопровождения</li>
+        <li><span>02</span>Фиксированная цена в договоре, без доплат в пути</li>
+        <li><span>03</span>Окончательный расчёт — только когда груз доставлен</li>
+      </ul>
+      <p class="ak-qz__call">Удобнее голосом? Позвоните:<br><a href="tel:{{PHONE_RAW}}">{{PHONE}}</a></p>
+    </div>
+
+    <div class="ak-qz__card" data-ak-reveal style="--ak-delay: 0.1s">
+      <form class="ak-qz__form" novalidate data-endpoint="">
+        <ol class="ak-qz__road" aria-hidden="true">
+          <li><i></i>Груз</li><li><i></i>Маршрут</li><li><i></i>Параметры</li><li><i></i>Сроки</li><li><i></i>Контакты</li>
+        </ol>
+
+        <fieldset class="ak-qz__step is-active" data-step="1">
+          <p class="ak-qz__count">Шаг 1 из 5</p>
+          <legend class="ak-qz__q">Что нужно перевезти?</legend>
+          <div class="ak-qz__tiles">
+            <label class="ak-qz__tile"><input type="radio" name="cargo_type" value="Спецтехника" required><span>Спецтехника</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="cargo_type" value="Оборудование"><span>Оборудование</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="cargo_type" value="Негабаритный груз"><span>Негабаритный груз</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="cargo_type" value="Ёмкости и резервуары"><span>Ёмкости и резервуары</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="cargo_type" value="Модули и контейнеры"><span>Модули и контейнеры</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="cargo_type" value="Другое"><span>Другое</span></label>
+          </div>
+          <div class="ak-qz__fields ak-qz__fields--1">
+            <label class="ak-qz__field"><span class="ak-qz__label">Что именно (модель, название) — по желанию</span><input class="ak-qz__input" type="text" name="cargo_name" id="ak-qz-cargo-name" placeholder="Например, экскаватор Hitachi ZX200"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="ak-qz__step" data-step="2">
+          <p class="ak-qz__count">Шаг 2 из 5</p>
+          <legend class="ak-qz__q">Откуда и куда?</legend>
+          <div class="ak-qz__fields ak-qz__fields--1">
+            <label class="ak-qz__field"><span class="ak-qz__label">Место погрузки</span><input class="ak-qz__input" type="text" name="from" id="ak-qz-from" placeholder="Город или адрес" required></label>
+            <label class="ak-qz__field"><span class="ak-qz__label">Место выгрузки</span><input class="ak-qz__input" type="text" name="to" id="ak-qz-to" placeholder="Город или адрес" required></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="ak-qz__step" data-step="3">
+          <p class="ak-qz__count">Шаг 3 из 5</p>
+          <legend class="ak-qz__q">Параметры груза</legend>
+          <div class="ak-qz__fields ak-qz__fields--2m">
+            <label class="ak-qz__field"><span class="ak-qz__label">Вес, т</span><input class="ak-qz__input" type="number" inputmode="decimal" min="0" step="0.1" name="weight" id="ak-qz-weight" placeholder="25"></label>
+            <label class="ak-qz__field"><span class="ak-qz__label">Длина, м</span><input class="ak-qz__input" type="number" inputmode="decimal" min="0" step="0.01" name="length" id="ak-qz-length" placeholder="9.5"></label>
+            <label class="ak-qz__field"><span class="ak-qz__label">Ширина, м</span><input class="ak-qz__input" type="number" inputmode="decimal" min="0" step="0.01" name="width" id="ak-qz-width" placeholder="3.2"></label>
+            <label class="ak-qz__field"><span class="ak-qz__label">Высота, м</span><input class="ak-qz__input" type="number" inputmode="decimal" min="0" step="0.01" name="height" id="ak-qz-height" placeholder="3.1"></label>
+          </div>
+          <label class="ak-qz__check"><input type="checkbox" name="params_unknown" id="ak-qz-unknown" value="да">Не знаю точных параметров — уточним вместе с менеджером</label>
+        </fieldset>
+
+        <fieldset class="ak-qz__step" data-step="4">
+          <p class="ak-qz__count">Шаг 4 из 5</p>
+          <legend class="ak-qz__q">Когда нужна перевозка?</legend>
+          <div class="ak-qz__tiles">
+            <label class="ak-qz__tile"><input type="radio" name="timing" value="Срочно, в ближайшие 1–2 дня" required><span>Срочно, в ближайшие 1–2 дня</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="timing" value="В течение недели"><span>В течение недели</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="timing" value="В течение месяца"><span>В течение месяца</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="timing" value="Пока считаю стоимость"><span>Пока считаю стоимость</span></label>
+          </div>
+          <div class="ak-qz__fields ak-qz__fields--1">
+            <label class="ak-qz__field"><span class="ak-qz__label">Желаемая дата погрузки — по желанию</span><input class="ak-qz__input" type="date" name="date" id="ak-qz-date"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="ak-qz__step" data-step="5">
+          <p class="ak-qz__count">Шаг 5 из 5</p>
+          <legend class="ak-qz__q">Куда прислать расчёт?</legend>
+          <div class="ak-qz__fields">
+            <label class="ak-qz__field"><span class="ak-qz__label">Имя</span><input class="ak-qz__input" type="text" name="name" id="ak-qz-name" autocomplete="name" placeholder="Как к вам обращаться" required></label>
+            <label class="ak-qz__field"><span class="ak-qz__label">Телефон</span><input class="ak-qz__input" type="tel" name="phone" id="ak-qz-phone" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required></label>
+          </div>
+          <p class="ak-qz__label" style="margin: 20px 0 10px">Как удобнее связаться</p>
+          <div class="ak-qz__tiles" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+            <label class="ak-qz__tile"><input type="radio" name="channel" value="Звонок" checked><span>Звонок</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="channel" value="Telegram"><span>Telegram</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="channel" value="MAX"><span>MAX</span></label>
+          </div>
+          <label class="ak-qz__check"><input type="checkbox" name="consent" id="ak-qz-consent" value="да" required>Согласен на обработку персональных данных в соответствии с <a href="/privacy">политикой конфиденциальности</a></label>
+        </fieldset>
+
+        <div class="ak-qz__done" role="status">
+          <div class="ak-qz__done-mark" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 22 18" fill="none"><path d="M2 9.5l6 6L20 2" stroke="currentColor" stroke-width="2.4"/></svg></div>
+          <p class="ak-qz__q">Заявка принята</p>
+          <p>Менеджер перезвонит в течение 15 минут, уточнит детали и рассчитает стоимость перевозки в течение 30 минут.</p>
+          <button type="button" class="ak-link ak-qz__again">Отправить ещё одну заявку <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M8.5 1.5 12.5 5 8.5 8.5" stroke="currentColor" stroke-width="1.4"></path></svg></button>
+        </div>
+
+        <p class="ak-qz__error" aria-live="polite"></p>
+
+        <div class="ak-qz__nav">
+          <button type="button" class="ak-qz__back" hidden><svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M14 5H2M5.5 1.5 1.5 5l4 3.5" stroke="currentColor" stroke-width="1.4"></path></svg>Назад</button>
+          <button type="submit" class="ak-cta ak-qz__next"><span>Далее</span><svg class="ak-cta__arrow" width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M8.5 1.5 12.5 5 8.5 8.5" stroke="currentColor" stroke-width="1.4"></path></svg></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var root = document.getElementById('quiz');
+  if (!root) return;
+  var form = root.querySelector('.ak-qz__form');
+  var steps = root.querySelectorAll('.ak-qz__step');
+  var road = root.querySelector('.ak-qz__road');
+  var dots = road.querySelectorAll('li');
+  var back = root.querySelector('.ak-qz__back');
+  var next = root.querySelector('.ak-qz__next');
+  var nextLabel = next.querySelector('span');
+  var error = root.querySelector('.ak-qz__error');
+  var done = root.querySelector('.ak-qz__done');
+  var nav = root.querySelector('.ak-qz__nav');
+  var total = steps.length;
+  var cur = 0;
+
+  function show(i) {
+    cur = i;
+    steps.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
+    dots.forEach(function (d, k) {
+      d.classList.toggle('is-done', k < i);
+      d.classList.toggle('is-current', k === i);
+    });
+    road.style.setProperty('--ak-qz-p', (i / (total - 1)).toFixed(3));
+    back.hidden = i === 0;
+    nextLabel.textContent = i === total - 1 ? 'Отправить заявку' : 'Далее';
+    error.textContent = '';
+  }
+
+  function mark(el, bad) { el.setAttribute('aria-invalid', bad ? 'true' : 'false'); }
+
+  function validate(i) {
+    var step = steps[i];
+    var msg = '';
+    step.querySelectorAll('[aria-invalid]').forEach(function (el) { mark(el, false); });
+
+    var radios = {};
+    step.querySelectorAll('input[type="radio"][required]').forEach(function (r) { radios[r.name] = true; });
+    Object.keys(radios).forEach(function (name) {
+      if (!form.querySelector('input[name="' + name + '"]:checked')) msg = msg || 'Выберите один из вариантов.';
+    });
+
+    step.querySelectorAll('input[required]:not([type="radio"]):not([type="checkbox"])').forEach(function (el) {
+      if (!el.value.trim()) { mark(el, true); msg = msg || 'Заполните отмеченные поля.'; }
+    });
+
+    if (step.dataset.step === '3') {
+      var any = ['weight', 'length', 'width', 'height'].some(function (n) { return form.elements[n].value; });
+      if (!any && !form.elements.params_unknown.checked) {
+        mark(form.elements.weight, true);
+        msg = 'Укажите хотя бы вес или отметьте, что не знаете точных параметров.';
+      }
+    }
+
+    if (step.dataset.step === '5') {
+      var digits = form.elements.phone.value.replace(/\D/g, '');
+      if (form.elements.phone.value && digits.length < 10) { mark(form.elements.phone, true); msg = msg || 'Проверьте номер телефона.'; }
+      if (!form.elements.consent.checked) { mark(form.elements.consent, true); msg = msg || 'Нужно согласие на обработку персональных данных.'; }
+    }
+
+    error.textContent = msg;
+    if (msg) {
+      var first = step.querySelector('[aria-invalid="true"]') || step.querySelector('input');
+      if (first) first.focus();
+    }
+    return !msg;
+  }
+
+  function collect() {
+    var data = {};
+    new FormData(form).forEach(function (v, k) { if (v !== '') data[k] = v; });
+    data.page = location.pathname;
+    return data;
+  }
+
+  function finish() {
+    steps.forEach(function (s) { s.classList.remove('is-active'); });
+    dots.forEach(function (d) { d.classList.add('is-done'); d.classList.remove('is-current'); });
+    road.style.setProperty('--ak-qz-p', '1');
+    nav.style.display = 'none';
+    error.textContent = '';
+    done.classList.add('is-active');
+  }
+
+  function send() {
+    var data = collect();
+    root.dispatchEvent(new CustomEvent('ak:quiz-submit', { bubbles: true, detail: data }));
+    var url = form.getAttribute('data-endpoint');
+    if (!url) { finish(); return; }
+    next.disabled = true;
+    nextLabel.textContent = 'Отправляем…';
+    fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); finish(); })
+      .catch(function () {
+        error.textContent = 'Не удалось отправить заявку. Позвоните нам: {{PHONE}}';
+        nextLabel.textContent = 'Отправить заявку';
+      })
+      .then(function () { next.disabled = false; });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate(cur)) return;
+    if (cur < total - 1) show(cur + 1);
+    else send();
+  });
+
+  back.addEventListener('click', function () { if (cur > 0) show(cur - 1); });
+
+  form.addEventListener('input', function (e) {
+    if (e.target.getAttribute('aria-invalid') === 'true') mark(e.target, false);
+    if (e.target.name === 'params_unknown') mark(form.elements.weight, false);
+  });
+
+  root.querySelector('.ak-qz__again').addEventListener('click', function () {
+    form.reset();
+    done.classList.remove('is-active');
+    nav.style.display = '';
+    show(0);
+  });
+
+  /* Предзаполнение из карточек услуг: ссылка с data-ak-quiz-cargo="…" */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-ak-quiz-cargo]');
+    if (!a) return;
+    form.elements.cargo_name.value = a.getAttribute('data-ak-quiz-cargo');
+    var type = a.getAttribute('data-ak-quiz-type');
+    if (type) {
+      var r = form.querySelector('input[name="cargo_type"][value="' + type + '"]');
+      if (r) r.checked = true;
+    }
+    if (!done.classList.contains('is-active')) show(0);
+  });
+
+  show(0);
+})();
+</script>

@@ -1,0 +1,233 @@
+<!-- Первый экран внутренних страниц. Значения в {{…}} подставляет сборка (site/build/build.py). -->
+<style>
+  .ak-ph {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 88vh;
+    min-height: 88svh;
+    padding: 112px 0 48px;
+    background: #000000;
+    color: #FFFFFF;
+    font-family: var(--ak-text);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .ak-ph *, .ak-ph *::before, .ak-ph *::after { box-sizing: border-box; }
+
+  .ak-ph__bg {
+    position: absolute;
+    inset: -6%;
+    z-index: -3;
+    will-change: transform;
+  }
+
+  .ak-ph__bg img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: ak-ph-in 1.8s var(--ak-out) both;
+  }
+
+  @keyframes ak-ph-in {
+    from { transform: scale(1.18); filter: blur(6px) brightness(0.5); }
+    to   { transform: scale(1); filter: none; }
+  }
+
+  .ak-ph__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(110% 80% at 75% 30%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 100%),
+      linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 35%, rgba(0,0,0,0.8) 72%, #000000 100%);
+  }
+
+  .ak-ph__grain {
+    position: absolute;
+    inset: -50%;
+    z-index: -1;
+    opacity: 0.07;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: ak-ph-grain 0.8s steps(4) infinite;
+  }
+
+  @keyframes ak-ph-grain {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-3%, 2%); }
+    50% { transform: translate(2%, -3%); }
+    75% { transform: translate(-2%, -1%); }
+  }
+
+  .ak-ph__inner { width: 100%; will-change: transform, opacity; }
+
+  .ak-ph__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+    font-size: 12px;
+    letter-spacing: 0.6px;
+    color: #8A8A8A;
+  }
+
+  .ak-ph__crumbs a { color: #CCCCCC; text-decoration: none; transition: color 0.2s ease; }
+  .ak-ph__crumbs a:hover { color: var(--ak-accent); }
+  .ak-ph__crumbs li + li::before { content: '/'; margin-right: 10px; color: #4D4D4D; }
+
+  .ak-ph__h1 {
+    margin: 0;
+    max-width: 18ch;
+    font-family: var(--ak-display);
+    font-size: clamp(44px, 5.4vw, 92px);
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .ak-ph--long .ak-ph__h1 { max-width: 26ch; font-size: clamp(32px, 3.7vw, 58px); line-height: 1.04; }
+  .ak-ph__h1 em { font-style: normal; color: var(--ak-accent); }
+
+  .ak-ph__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 48px;
+    margin-top: 28px;
+  }
+
+  .ak-ph__sub {
+    margin: 0;
+    max-width: 56ch;
+    font-size: 18px;
+    line-height: 1.55;
+    color: #E6E6E6;
+  }
+
+  .ak-ph__text {
+    margin: 14px 0 0;
+    max-width: 62ch;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #A6A6A6;
+  }
+
+  .ak-ph__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+  .ak-ph__stats {
+    display: flex;
+    border-top: 1px solid #262626;
+    padding-top: 24px;
+  }
+
+  .ak-ph__stat { padding: 0 24px; border-right: 1px solid #262626; }
+  .ak-ph__stat:first-child { padding-left: 0; }
+  .ak-ph__stat:last-child { padding-right: 0; border-right: 0; }
+
+  .ak-ph__stat b {
+    display: block;
+    font-family: var(--ak-display);
+    font-size: clamp(26px, 2.6vw, 40px);
+    font-weight: 500;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ak-ph__stat span {
+    display: block;
+    margin-top: 8px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #8A8A8A;
+    white-space: nowrap;
+  }
+
+  .ak-ph__crumbs, .ak-ph .ak-eyebrow, .ak-ph__h1, .ak-ph__row { animation: ak-ph-up 0.9s var(--ak-out) both; }
+  .ak-ph .ak-eyebrow { animation-delay: 0.25s; }
+  .ak-ph__h1 { animation-delay: 0.35s; }
+  .ak-ph__row { animation-delay: 0.55s; }
+
+  @keyframes ak-ph-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 1000px) {
+    .ak-ph__row { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  @media (max-width: 640px) {
+    .ak-ph { min-height: 92svh; padding: 96px 0 32px; }
+    .ak-ph__h1 { font-size: clamp(36px, 11vw, 52px); }
+    .ak-ph--long .ak-ph__h1 { font-size: clamp(28px, 8.4vw, 40px); }
+    .ak-ph__sub { font-size: 16px; }
+    .ak-ph__text { font-size: 14px; }
+    .ak-ph__actions { flex-direction: column; align-items: stretch; }
+    .ak-ph__actions .ak-cta { width: 100%; }
+    .ak-ph__stat { flex: 1; padding: 0 10px; }
+    .ak-ph__stat span { white-space: normal; font-size: 9px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ak-ph__bg img, .ak-ph__grain, .ak-ph__crumbs, .ak-ph .ak-eyebrow, .ak-ph__h1, .ak-ph__row { animation: none; }
+  }
+</style>
+<section class="ak-ph {{MOD}}" aria-labelledby="ak-ph-title">
+  <div class="ak-ph__bg" aria-hidden="true"><img src="{{IMG}}" alt="" fetchpriority="high"></div>
+  <div class="ak-ph__shade" aria-hidden="true"></div>
+  <div class="ak-ph__grain" aria-hidden="true"></div>
+  <div class="ak-ph__inner">
+    <div class="ak-wrap">
+      <ol class="ak-ph__crumbs" aria-label="Навигация по сайту"><li><a href="/">Главная</a></li><li aria-current="page">{{CRUMB}}</li></ol>
+      <p class="ak-eyebrow">{{EYEBROW}}</p>
+      <h1 class="ak-ph__h1" id="ak-ph-title">{{H1}}</h1>
+      <div class="ak-ph__row">
+        <div>
+          <p class="ak-ph__sub">{{SUB}}</p>
+          {{TEXT}}
+          <div class="ak-ph__actions">{{ACTIONS}}</div>
+        </div>
+        {{STATS}}
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var hero = document.querySelector('.ak-ph');
+  if (!hero || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var bg = hero.querySelector('.ak-ph__bg');
+  var inner = hero.querySelector('.ak-ph__inner');
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  var mx = 0, my = 0, cx = 0, cy = 0, visible = true;
+  if (fine) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      mx = (e.clientX - r.left) / r.width - 0.5;
+      my = (e.clientY - r.top) / r.height - 0.5;
+    });
+    hero.addEventListener('pointerleave', function () { mx = 0; my = 0; });
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(hero);
+  }
+  (function loop() {
+    requestAnimationFrame(loop);
+    if (!visible) return;
+    cx += (mx - cx) * 0.06; cy += (my - cy) * 0.06;
+    var h = hero.offsetHeight || 1;
+    var p = Math.min(1, Math.max(0, window.scrollY / h));
+    bg.style.transform = 'translate3d(' + (cx * -16) + 'px,' + (cy * -10 + p * h * 0.25) + 'px,0) scale(' + (1 + p * 0.06) + ')';
+    inner.style.transform = 'translate3d(0,' + (-p * h * 0.08) + 'px,0)';
+    inner.style.opacity = Math.max(0, 1 - p * 1.8).toFixed(3);
+  })();
+})();
+</script>

@@ -1,0 +1,146 @@
+<!-- Страница «Услуги»: полный список с фильтром по категориям.
+     Фильтр ({{SV_CHIPS}}) и карточки ({{SV_CARDS}}) собирает site/build/build.py из data.SERVICES.
+     У каждой карточки свой якорь (id услуги), на него ведут меню и блок услуг на главной. -->
+<style>
+  .ak-sv__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+
+  .ak-sv__chip {
+    height: 38px;
+    padding: 0 18px;
+    border: 1px solid var(--ak-line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ak-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+
+  .ak-sv__chip sup { margin-left: 4px; font-size: 9px; color: var(--ak-muted); }
+  .ak-sv__chip:hover { border-color: #4D4D4D; color: var(--ak-ink); }
+  .ak-sv__chip[aria-pressed="true"] { border-color: var(--ak-accent); background: rgba(232, 160, 32, 0.1); color: var(--ak-accent); }
+  .ak-sv__chip:focus-visible { outline: 1px solid var(--ak-accent); outline-offset: 3px; }
+
+  .ak-sv__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--ak-line);
+    border: 1px solid var(--ak-line);
+  }
+
+  .ak-sv__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 340px;
+    padding: 32px;
+    background: var(--ak-bg);
+    scroll-margin-top: 110px;
+    transition: background 0.4s var(--ak-out);
+  }
+
+  .ak-sv__card::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 2px;
+    background: var(--ak-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--ak-out);
+  }
+
+  .ak-sv__card:hover { background: #080808; }
+  .ak-sv__card:hover::after, .ak-sv__card:target::after { transform: scaleX(1); }
+  .ak-sv__card:target { background: #0D0B07; }
+  .ak-sv__card[hidden] { display: none; }
+
+  .ak-sv__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 40px;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--ak-muted);
+  }
+
+  .ak-sv__num { font-family: var(--ak-display); font-size: 13px; letter-spacing: 1px; color: #4D4D4D; }
+
+  .ak-sv__title {
+    margin: 0 0 14px;
+    font-family: var(--ak-display);
+    font-size: clamp(22px, 1.8vw, 26px);
+    font-weight: 500;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--ak-ink);
+  }
+
+  .ak-sv__text { margin: 0 0 20px; font-size: 14px; line-height: 1.6; color: var(--ak-body); }
+
+  .ak-sv__tr {
+    margin: auto 0 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--ak-line-soft);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ak-muted);
+  }
+
+  .ak-sv__tr b { display: block; margin-bottom: 4px; font-size: 10px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: #5C5C5C; }
+
+  .ak-sv__links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+  .ak-sv__links .ak-link--muted { color: var(--ak-muted); }
+  .ak-sv__links .ak-link--muted:hover { color: var(--ak-ink); }
+  .ak-sv__title a { color: inherit; text-decoration: none; }
+
+  .ak-sv__empty { margin: 32px 0 0; color: var(--ak-muted); }
+
+  @media (max-width: 1100px) { .ak-sv__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  @media (max-width: 640px) {
+    .ak-sv__chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; }
+    .ak-sv__chips::-webkit-scrollbar { display: none; }
+    .ak-sv__chip { flex-shrink: 0; }
+    .ak-sv__grid { grid-template-columns: 1fr; }
+    .ak-sv__card { min-height: 0; padding: 24px 20px 28px; }
+    .ak-sv__top { margin-bottom: 24px; }
+  }
+</style>
+<section class="ak-sec ak-sv" id="list" aria-labelledby="ak-sv-title">
+  <div class="ak-wrap">
+    <div class="ak-head" data-ak-reveal>
+      <div>
+        <p class="ak-eyebrow">{{SV_EYEBROW}}</p>
+        <h2 class="ak-h2" id="ak-sv-title">{{SV_TITLE}}</h2>
+      </div>
+      <p class="ak-lead">{{SV_SUB}}</p>
+    </div>
+    <div class="ak-sv__chips" role="group" aria-label="Категории услуг">{{SV_CHIPS}}</div>
+    <div class="ak-sv__grid">{{SV_CARDS}}</div>
+  </div>
+</section>
+<script>
+(function () {
+  var root = document.querySelector('.ak-sv');
+  if (!root) return;
+  var chips = root.querySelectorAll('.ak-sv__chip');
+  var cards = root.querySelectorAll('.ak-sv__card');
+  Array.prototype.forEach.call(chips, function (chip) {
+    chip.addEventListener('click', function () {
+      var cat = chip.getAttribute('data-cat');
+      Array.prototype.forEach.call(chips, function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+      Array.prototype.forEach.call(cards, function (card) {
+        card.hidden = cat !== 'all' && card.getAttribute('data-cat') !== cat;
+        card.classList.remove('ak-prep');
+      });
+    });
+  });
+})();
+</script>

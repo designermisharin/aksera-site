@@ -1,0 +1,70 @@
+<!-- «В цифрах» для внутренних страниц: 6 показателей из data.NUMBERS ({{NUM_ITEMS}}), счётчик при появлении. -->
+<style>
+  .ak-nm__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--ak-line);
+  }
+
+  .ak-nm__item { padding: 36px 32px 40px 0; border-bottom: 1px solid var(--ak-line); }
+  .ak-nm__item:not(:nth-child(3n+1)) { padding-left: 32px; border-left: 1px solid var(--ak-line); }
+
+  .ak-nm__val {
+    display: block;
+    font-family: var(--ak-display);
+    font-size: clamp(52px, 6vw, 88px);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ak-ink);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ak-nm__val i { font-style: normal; color: var(--ak-accent); }
+  .ak-nm__label { display: block; margin-top: 14px; font-size: 13px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ak-muted); }
+
+  @media (max-width: 900px) {
+    .ak-nm__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ak-nm__item, .ak-nm__item:not(:nth-child(3n+1)) { padding: 28px 20px 28px 0; border-left: 0; }
+    .ak-nm__item:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--ak-line); }
+  }
+
+  @media (max-width: 480px) {
+    .ak-nm__val { font-size: 44px; }
+    .ak-nm__label { font-size: 11px; }
+  }
+</style>
+<section class="ak-sec ak-sec--line ak-nm" aria-labelledby="ak-nm-title">
+  <div class="ak-wrap">
+    <div class="ak-head" data-ak-reveal>
+      <div>
+        <p class="ak-eyebrow">Аксера в цифрах</p>
+        <h2 class="ak-h2" id="ak-nm-title">В цифрах</h2>
+      </div>
+      <p class="ak-lead">Опыт, который измеряется перевезёнными тоннами и машинами, а не обещаниями.</p>
+    </div>
+    <div class="ak-nm__grid">{{NUM_ITEMS}}</div>
+  </div>
+</section>
+<script>
+(function () {
+  var els = document.querySelectorAll('.ak-nm__val[data-to]');
+  if (!els.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var el = e.target.querySelector('b'), to = +e.target.getAttribute('data-to'), t0 = null;
+      (function step(t) {
+        if (!t0) t0 = t;
+        var p = Math.min(1, (t - t0) / 1600);
+        el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 4))));
+        if (p < 1) requestAnimationFrame(step);
+      })(performance.now());
+    });
+  }, { threshold: 0.5 });
+  Array.prototype.forEach.call(els, function (el) { io.observe(el); });
+})();
+</script>

@@ -1,0 +1,198 @@
+<!-- Отдельная страница услуги (/uslugi/<id>/): короткий ответ, что перевозим, особенности, этапы, вопросы, похожие услуги.
+     Значения в {{…}} подставляет site/build/build.py из site/build/seo_services.py. -->
+<style>
+  .ak-svc__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .ak-svc__answer {
+    margin: 0 0 56px;
+    font-size: clamp(18px, 1.6vw, 22px);
+    line-height: 1.55;
+    color: var(--ak-ink);
+  }
+
+  .ak-svc__h3 {
+    margin: 0 0 20px;
+    font-family: var(--ak-display);
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 500;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--ak-ink);
+  }
+
+  .ak-svc__part + .ak-svc__part { margin-top: 56px; }
+
+  .ak-svc__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+  .ak-svc__tags li {
+    padding: 10px 16px;
+    border: 1px solid var(--ak-line);
+    border-radius: 999px;
+    font-size: 14px;
+    color: var(--ak-body);
+  }
+
+  .ak-svc__points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--ak-line);
+    border: 1px solid var(--ak-line);
+  }
+
+  .ak-svc__points li { padding: 28px 24px; background: var(--ak-bg); }
+  .ak-svc__points b { display: block; margin-bottom: 10px; font-family: var(--ak-display); font-size: 18px; font-weight: 500; text-transform: uppercase; color: var(--ak-ink); }
+  .ak-svc__points span { font-size: 14px; line-height: 1.6; color: var(--ak-body); }
+
+  .ak-svc__list { margin: 0; padding: 0; list-style: none; counter-reset: ak-svc; }
+
+  .ak-svc__list li {
+    position: relative;
+    padding: 14px 0 14px 44px;
+    border-bottom: 1px solid var(--ak-line-soft);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ak-body);
+    counter-increment: ak-svc;
+  }
+
+  .ak-svc__list li::before {
+    content: counter(ak-svc, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 15px;
+    font-family: var(--ak-display);
+    font-size: 13px;
+    color: var(--ak-accent);
+  }
+
+  .ak-svc__list b { color: var(--ak-ink); font-weight: 500; }
+
+  .ak-svc__aside {
+    position: sticky;
+    top: 110px;
+    padding: 32px;
+    border: 1px solid var(--ak-line);
+    background: var(--ak-surface);
+  }
+
+  .ak-svc__aside::before { content: ''; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px; background: var(--ak-accent); }
+
+  .ak-svc__row { padding: 16px 0; border-bottom: 1px solid var(--ak-line-soft); }
+  .ak-svc__row:first-child { padding-top: 0; }
+  .ak-svc__row small { display: block; margin-bottom: 6px; font-size: 10px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ak-muted); }
+  .ak-svc__row p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ak-ink); }
+  .ak-svc__row a { color: var(--ak-accent); text-decoration: none; }
+  .ak-svc__aside .ak-cta { width: 100%; justify-content: center; margin-top: 24px; }
+
+  .ak-svc__faq { border-top: 1px solid var(--ak-line); }
+  .ak-svc__faq details { border-bottom: 1px solid var(--ak-line); }
+
+  .ak-svc__faq summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 0;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ak-ink);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .ak-svc__faq summary::-webkit-details-marker { display: none; }
+  .ak-svc__faq summary::after { content: '+'; flex-shrink: 0; font-size: 22px; line-height: 1; color: var(--ak-accent); transition: transform 0.3s var(--ak-out); }
+  .ak-svc__faq details[open] summary::after { transform: rotate(45deg); }
+  .ak-svc__faq summary:focus-visible { outline: 1px solid var(--ak-accent); outline-offset: 4px; }
+  .ak-svc__faq p { margin: 0; padding: 0 0 24px; max-width: 72ch; font-size: 15px; line-height: 1.65; color: var(--ak-body); }
+
+  .ak-svc__rel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--ak-line); border: 1px solid var(--ak-line); }
+
+  .ak-svc__rel a {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 150px;
+    padding: 28px;
+    background: var(--ak-bg);
+    color: var(--ak-ink);
+    text-decoration: none;
+    transition: background 0.3s var(--ak-out);
+  }
+
+  .ak-svc__rel a:hover { background: #0D0B07; }
+  .ak-svc__rel b { font-family: var(--ak-display); font-size: 22px; font-weight: 500; line-height: 1.1; text-transform: uppercase; }
+  .ak-svc__rel span { margin-top: auto; font-size: 12px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ak-accent); }
+
+  @media (max-width: 1000px) {
+    .ak-svc__grid { grid-template-columns: 1fr; }
+    .ak-svc__aside { position: static; }
+    .ak-svc__points, .ak-svc__rel { grid-template-columns: 1fr; }
+  }
+</style>
+<section class="ak-sec ak-svc" id="about" aria-labelledby="ak-svc-title">
+  <div class="ak-wrap">
+    <div class="ak-svc__grid">
+      <div>
+        <p class="ak-eyebrow">Коротко об услуге</p>
+        <h2 class="ak-h2" id="ak-svc-title" style="margin-bottom:28px">{{NAME}}: <em>как мы работаем</em></h2>
+        <p class="ak-svc__answer">{{LEAD}}</p>
+        <div class="ak-svc__part" data-ak-reveal>
+          <h3 class="ak-svc__h3">Что перевозим</h3>
+          <ul class="ak-svc__tags">{{CARGO}}</ul>
+        </div>
+        <div class="ak-svc__part" data-ak-reveal>
+          <h3 class="ak-svc__h3">Особенности перевозки</h3>
+          <ul class="ak-svc__points">{{POINTS}}</ul>
+        </div>
+        <div class="ak-svc__part" data-ak-reveal>
+          <h3 class="ak-svc__h3">Как организуем перевозку</h3>
+          <ol class="ak-svc__list">{{STEPS}}</ol>
+        </div>
+        <div class="ak-svc__part" data-ak-reveal>
+          <h3 class="ak-svc__h3">Что влияет на стоимость</h3>
+          <ol class="ak-svc__list">{{PRICE}}</ol>
+        </div>
+      </div>
+      <aside class="ak-svc__aside" aria-label="Кратко об услуге">
+        <div class="ak-svc__row"><small>Транспорт</small><p>{{TRANSPORT}}</p></div>
+        <div class="ak-svc__row"><small>География</small><p>Вся Россия и страны СНГ</p></div>
+        <div class="ak-svc__row"><small>Расчёт стоимости</small><p>Перезвоним за 15 минут, рассчитаем за 30 минут</p></div>
+        <div class="ak-svc__row"><small>Телефон</small><p><a href="tel:{{PHONE_RAW}}">{{PHONE}}</a></p></div>
+        <a href="#quiz" class="ak-cta" data-ak-quiz-cargo="{{QUIZ_CARGO}}" data-ak-quiz-type="{{QUIZ_TYPE}}"><span>Рассчитать стоимость</span>{{ARROW}}</a>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="ak-sec ak-sec--line ak-svc" id="faq" aria-labelledby="ak-svc-faq">
+  <div class="ak-wrap">
+    <div class="ak-head" data-ak-reveal>
+      <div>
+        <p class="ak-eyebrow">Вопросы и ответы</p>
+        <h2 class="ak-h2" id="ak-svc-faq">Частые <em>вопросы</em></h2>
+      </div>
+    </div>
+    <div class="ak-svc__faq">{{FAQ}}</div>
+  </div>
+</section>
+<section class="ak-sec ak-sec--line ak-svc" aria-labelledby="ak-svc-rel">
+  <div class="ak-wrap">
+    <div class="ak-head" data-ak-reveal>
+      <div>
+        <p class="ak-eyebrow">Другие услуги</p>
+        <h2 class="ak-h2" id="ak-svc-rel">Перевозим <em>также</em></h2>
+      </div>
+      <a href="/uslugi" class="ak-link">Все 18 услуг {{ARROW_LINK}}</a>
+    </div>
+    <div class="ak-svc__rel">{{RELATED}}</div>
+  </div>
+</section>

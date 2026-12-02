@@ -1,0 +1,138 @@
+<!-- Страница «О компании»: «Кто мы» и «Наши принципы». Список принципов ({{PRINCIPLES}}) собирает build.py. -->
+<style>
+  .ak-ab__who {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(40px, 6vw, 112px);
+    align-items: start;
+  }
+
+  .ak-ab__mark {
+    margin: 0;
+    font-family: var(--ak-display);
+    font-size: clamp(72px, 10vw, 168px);
+    font-weight: 500;
+    line-height: 0.85;
+    text-transform: uppercase;
+    color: var(--ak-ink);
+  }
+
+  .ak-ab__tag {
+    margin: 24px 0 0;
+    max-width: 30ch;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.7;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--ak-muted);
+  }
+
+  .ak-ab__tag b { color: var(--ak-accent); font-weight: 500; }
+
+  .ak-ab__body p { margin: 0 0 20px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; color: var(--ak-body); }
+  .ak-ab__body p:first-child { color: var(--ak-ink); }
+
+  .ak-ab__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 40px 0;
+    border-top: 1px solid var(--ak-line);
+  }
+
+  .ak-ab__fact { padding: 20px 20px 0 0; }
+  .ak-ab__fact + .ak-ab__fact { padding-left: 20px; border-left: 1px solid var(--ak-line); }
+  .ak-ab__fact b { display: block; font-family: var(--ak-display); font-size: 20px; font-weight: 500; text-transform: uppercase; color: var(--ak-ink); }
+  .ak-ab__fact span { display: block; margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--ak-muted); }
+
+  .ak-pr__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--ak-line);
+    border: 1px solid var(--ak-line);
+    counter-reset: ak-pr;
+  }
+
+  .ak-pr__item {
+    position: relative;
+    padding: 36px 32px 40px;
+    background: var(--ak-bg);
+    overflow: hidden;
+    counter-increment: ak-pr;
+  }
+
+  .ak-pr__item::before {
+    content: counter(ak-pr, decimal-leading-zero);
+    position: absolute;
+    right: 20px;
+    top: 4px;
+    font-family: var(--ak-display);
+    font-size: 96px;
+    font-weight: 500;
+    line-height: 1;
+    color: #0F0F0F;
+    transition: color 0.5s var(--ak-out);
+  }
+
+  .ak-pr__item:hover::before { color: rgba(232, 160, 32, 0.14); }
+
+  .ak-pr__icon { position: relative; display: block; width: 28px; height: 28px; margin-bottom: 40px; color: var(--ak-accent); }
+
+  .ak-pr__title {
+    position: relative;
+    margin: 0 0 12px;
+    font-family: var(--ak-display);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.15;
+    text-transform: uppercase;
+    color: var(--ak-ink);
+  }
+
+  .ak-pr__text { position: relative; margin: 0; font-size: 14px; line-height: 1.6; color: var(--ak-body); }
+
+  @media (max-width: 1000px) {
+    .ak-ab__who { grid-template-columns: 1fr; }
+    .ak-pr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 640px) {
+    .ak-ab__facts { grid-template-columns: 1fr; }
+    .ak-ab__fact, .ak-ab__fact + .ak-ab__fact { padding: 16px 0; border-left: 0; border-bottom: 1px solid var(--ak-line); }
+    .ak-ab__body .ak-cta { width: 100%; }
+    .ak-pr__grid { grid-template-columns: 1fr; }
+    .ak-pr__item { padding: 28px 20px 32px; }
+  }
+</style>
+<section class="ak-sec ak-ab" id="who" aria-labelledby="ak-ab-title">
+  <div class="ak-wrap ak-ab__who">
+    <div data-ak-reveal>
+      <p class="ak-eyebrow">Кто мы</p>
+      <h2 class="ak-ab__mark" id="ak-ab-title">Аксера</h2>
+      <p class="ak-ab__tag">Профессиональный перевозчик спецтехники и оборудования · <b>Работаем по всей России и СНГ</b></p>
+    </div>
+    <div class="ak-ab__body" data-ak-reveal style="--ak-delay: 0.1s">
+      <p>Мы — транспортно-экспедиционная компания с многолетним опытом перевозки негабаритных и тяжеловесных грузов по всей России и СНГ.</p>
+      <p>Наша задача — быстро подобрать подходящий транспорт под конкретный груз, маршрут и бюджет клиента. Берём на себя всю логистику: расчёт, разрешения, маршрут, контроль в пути и закрывающие документы. Вы занимаетесь бизнесом — мы отвечаем за то, чтобы груз приехал вовремя и в целости.</p>
+      <div class="ak-ab__facts">
+        <div class="ak-ab__fact"><b>Екатеринбург</b><span>Головной офис и диспетчерская</span></div>
+        <div class="ak-ab__fact"><b>Россия и СНГ</b><span>География перевозок без ограничений</span></div>
+        <div class="ak-ab__fact"><b>24/7</b><span>Персональный менеджер на связи</span></div>
+      </div>
+      <a href="#quiz" class="ak-cta">Найти транспорт для груза<svg class="ak-cta__arrow" width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M8.5 1.5 12.5 5 8.5 8.5" stroke="currentColor" stroke-width="1.4"></path></svg></a>
+    </div>
+  </div>
+</section>
+<section class="ak-sec ak-sec--line ak-pr" aria-labelledby="ak-pr-title">
+  <div class="ak-wrap">
+    <div class="ak-head" data-ak-reveal>
+      <div>
+        <p class="ak-eyebrow">Как мы работаем</p>
+        <h2 class="ak-h2" id="ak-pr-title">Наши <em>принципы</em></h2>
+      </div>
+      <p class="ak-lead">Шесть правил, по которым мы ведём каждую перевозку — от звонка до закрывающих документов.</p>
+    </div>
+    <div class="ak-pr__grid">{{PRINCIPLES}}</div>
+  </div>
+</section>

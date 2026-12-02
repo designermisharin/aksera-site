@@ -1,0 +1,197 @@
+<!-- «Выполненные перевозки». Карточки ({{PROJ_CARDS}}) и кнопку ({{PROJ_MORE}}) собирает site/build/build.py.
+     Модификатор ak-pj--full — полный список на странице «Проекты». -->
+<style>
+  .ak-pj__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--ak-line);
+    border: 1px solid var(--ak-line);
+  }
+
+  .ak-pj__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 32px 32px 36px;
+    background: var(--ak-bg);
+    transition: background 0.4s var(--ak-out);
+  }
+
+  .ak-pj__card:hover { background: #070707; }
+
+  .ak-pj__num {
+    font-family: var(--ak-display);
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--ak-muted);
+  }
+
+  /* Схема маршрута: полоса — карта России с запада на восток */
+  .ak-pj__route { margin: 28px 0 32px; }
+
+  .ak-pj__cities {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    color: var(--ak-body);
+  }
+
+  .ak-pj__cities span:last-child { text-align: right; }
+
+  .ak-pj__strip {
+    position: relative;
+    height: 22px;
+    margin-top: 12px;
+  }
+
+  .ak-pj__strip::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    height: 1px;
+    background: repeating-linear-gradient(to right, #333333 0 4px, transparent 4px 8px);
+  }
+
+  .ak-pj__seg {
+    position: absolute;
+    top: 50%;
+    left: var(--from);
+    width: calc(var(--to) - var(--from));
+    height: 2px;
+    margin-top: -1px;
+    background: var(--ak-accent);
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 1.2s var(--ak-out) 0.2s;
+  }
+
+  .ak-pj__dot {
+    position: absolute;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    margin: -4.5px 0 0 -4.5px;
+    border-radius: 50%;
+    background: var(--ak-bg);
+    border: 2px solid var(--ak-accent);
+  }
+
+  .ak-pj__dot--to { background: var(--ak-accent); box-shadow: 0 0 0 5px rgba(232, 160, 32, 0.16); }
+
+  .ak-pj__card.ak-in .ak-pj__seg,
+  .ak-pj__card:not(.ak-prep) .ak-pj__seg { transform: scaleX(1); }
+
+  .ak-pj__scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #4D4D4D;
+  }
+
+  .ak-pj__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+
+  .ak-pj__tags span {
+    padding: 5px 10px;
+    border: 1px solid var(--ak-line);
+    border-radius: 999px;
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--ak-body);
+  }
+
+  .ak-pj__tags span:first-child { border-color: rgba(232, 160, 32, 0.45); color: var(--ak-accent); }
+
+  .ak-pj__title {
+    margin: 0 0 14px;
+    font-family: var(--ak-display);
+    font-size: clamp(22px, 1.9vw, 28px);
+    font-weight: 500;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--ak-ink);
+  }
+
+  .ak-pj__text { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ak-body); }
+  .ak-pj__text + .ak-pj__text { margin-top: 12px; color: #A6A6A6; }
+
+  .ak-pj__foot { display: flex; justify-content: center; margin-top: 48px; }
+
+  /* Полный список: фото + текст в строку */
+  .ak-pj--full .ak-pj__grid { grid-template-columns: 1fr; background: none; border: 0; gap: 24px; }
+
+  .ak-pj--full .ak-pj__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+    border: 1px solid var(--ak-line);
+  }
+
+  .ak-pj--full .ak-pj__body { padding: clamp(28px, 3.4vw, 48px); display: flex; flex-direction: column; }
+  .ak-pj--full .ak-pj__title { font-size: clamp(26px, 2.6vw, 38px); }
+
+  .ak-pj__photo {
+    position: relative;
+    min-height: 360px;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 30% 20%, #1C1C1C 0%, #0A0A0A 70%),
+      #0A0A0A;
+    border-right: 1px solid var(--ak-line);
+  }
+
+  .ak-pj__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ak-out); }
+  .ak-pj__card:hover .ak-pj__photo img { transform: scale(1.04); }
+
+  .ak-pj__photo-ph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #4D4D4D;
+    background-image: repeating-linear-gradient(135deg, transparent 0 18px, rgba(255,255,255,0.025) 18px 19px);
+  }
+
+  .ak-pj--full .ak-pj__card:nth-child(even) .ak-pj__photo { order: 2; border-right: 0; border-left: 1px solid var(--ak-line); }
+
+  @media (max-width: 1000px) {
+    .ak-pj__grid { grid-template-columns: 1fr; }
+    .ak-pj--full .ak-pj__card { grid-template-columns: 1fr; }
+    .ak-pj__photo, .ak-pj--full .ak-pj__card:nth-child(even) .ak-pj__photo { order: 0; min-height: 240px; border: 0; border-bottom: 1px solid var(--ak-line); }
+  }
+
+  @media (max-width: 640px) {
+    .ak-pj__card { padding: 24px 20px 28px; }
+    .ak-pj__foot .ak-cta { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ak-pj__seg { transform: none; transition: none; }
+  }
+</style>
+<section class="ak-sec ak-sec--line ak-pj {{PROJ_MOD}}" id="projects" aria-labelledby="ak-pj-title">
+  <div class="ak-wrap">
+    <div class="ak-head" data-ak-reveal>
+      <div>
+        <p class="ak-eyebrow">{{PROJ_EYEBROW}}</p>
+        <h2 class="ak-h2" id="ak-pj-title">{{PROJ_TITLE}}</h2>
+      </div>
+      <p class="ak-lead">{{PROJ_SUB}}</p>
+    </div>
+    <div class="ak-pj__grid">{{PROJ_CARDS}}</div>
+    {{PROJ_MORE}}
+  </div>
+</section>

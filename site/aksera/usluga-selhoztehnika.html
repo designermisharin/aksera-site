@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Перевозка комбайнов, тракторов и сельхозтехники — Аксера</title>
+<meta name="description" content="Перевозка комбайнов, тракторов, жаток и навесного оборудования на трале. Доставка от дилера или с поля на поле в сжатые сроки сезона.">
+<link rel="icon" href="images/tildafavicon.ico">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Перевозка сельхозтехники","serviceType":"Перевозка сельхозтехники","description":"Перевозим комбайны, тракторы, жатки и навесное оборудование. Доставляем технику от дилера или с поля на поле в сжатые сроки сезона, а для широких машин оформляем разрешение на негабарит.","url":"https://aksera.ru/uslugi/selhoztehnika/","provider":{"@id":"https://aksera.ru/#org"},"areaServed":["Россия","СНГ"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://aksera.ru/"},{"@type":"ListItem","position":2,"name":"Услуги","item":"https://aksera.ru/uslugi/"},{"@type":"ListItem","position":3,"name":"Перевозка сельхозтехники","item":"https://aksera.ru/uslugi/selhoztehnika/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Перевозите ли комбайны без снятия жатки?","acceptedAnswer":{"@type":"Answer","text":"Обычно жатку снимают и везут отдельно, так перевозка дешевле и проще по разрешениям."}},{"@type":"Question","name":"Можно ли перевезти несколько тракторов одним тралом?","acceptedAnswer":{"@type":"Answer","text":"Да, если позволяют масса и габариты. Это снижает стоимость перевозки каждой машины."}},{"@type":"Question","name":"Сколько стоит перевозка комбайна?","acceptedAnswer":{"@type":"Answer","text":"Зависит от модели, расстояния и необходимости разрешения. Расчёт займёт до 30 минут."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&amp;family=Golos+Text:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style id="ak-base-styles">
+/* Общая основа новых блоков «Аксера» (префикс ak-).
+   В Тильде: Настройки сайта → Ещё → «HTML-код для вставки внутрь head» вместе с 00-cta.css и 00-base.js. */
+
+:root {
+  --ak-bg: #000000;
+  --ak-surface: #0B0B0B;
+  --ak-surface-2: #141414;
+  --ak-line: #262626;
+  --ak-line-soft: #1A1A1A;
+  --ak-ink: #FFFFFF;
+  --ak-body: #CCCCCC;
+  --ak-muted: #8A8A8A;
+  --ak-accent: #E8A020;
+  --ak-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --ak-text: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --ak-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ak-ease: cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+html, body { background: var(--ak-bg); }
+
+.ak-sec {
+  position: relative;
+  padding-block: clamp(80px, 9vw, 128px);
+  background: var(--ak-bg);
+  color: var(--ak-ink);
+  font-family: var(--ak-text);
+  overflow: hidden;
+}
+
+.ak-sec *,
+.ak-sec *::before,
+.ak-sec *::after { box-sizing: border-box; }
+
+:where(.ak-sec) :is(input, textarea, select, button) { font: inherit; }
+
+.ak-sec--line { border-top: 1px solid var(--ak-line-soft); }
+
+.ak-wrap {
+  position: relative;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 48px;
+}
+
+.ak-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 20px;
+  font-family: var(--ak-text);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--ak-accent);
+}
+
+.ak-eyebrow::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.ak-h2 {
+  margin: 0;
+  font-family: var(--ak-display);
+  font-size: clamp(34px, 3.8vw, 56px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--ak-ink);
+}
+
+.ak-h2 em { font-style: normal; color: var(--ak-accent); }
+
+.ak-lead {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ak-body);
+}
+
+.ak-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+
+.ak-head > * { min-width: 0; }
+.ak-head .ak-lead { max-width: 44ch; }
+
+.ak-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--ak-text);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--ak-accent);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.ak-link svg { transition: transform 0.3s var(--ak-out); }
+.ak-link:hover svg { transform: translateX(4px); }
+.ak-link:focus-visible { outline: 1px solid var(--ak-accent); outline-offset: 4px; }
+
+/* Появление при прокрутке: элементы видимы по умолчанию,
+   скрываются только те, что ниже первого экрана (см. 00-base.js) */
+.ak-prep {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.ak-prep.ak-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.8s var(--ak-out), transform 0.8s var(--ak-out);
+  transition-delay: var(--ak-delay, 0s);
+}
+
+@media (max-width: 900px) {
+  .ak-head { flex-direction: column; align-items: flex-start; gap: 20px; }
+}
+
+@media (max-width: 640px) {
+  .ak-wrap { padding-inline: 20px; }
+  .ak-lead { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-prep { opacity: 1; transform: none; }
+}
+</style>
+<style id="ak-cta-styles">
+/* Единый стиль CTA-кнопок «Аксера».
+   В Тильде: Настройки сайта → Ещё → «HTML-код для вставки внутрь head», обернув в тег style.
+   Кнопке достаточно добавить класс ak-cta (основная) или ak-cta ak-cta--ghost (контурная). */
+
+.ak-cta.ak-cta.ak-cta {
+  --ak-cta-edge: #9C620C;
+  --ak-cta-glow: rgba(232, 160, 32, 0.4);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 44px;
+  min-height: 0;
+  margin: 0 0 2px;
+  padding: 0 24px 0 28px;
+  border: 0;
+  border-radius: 9999px;
+  overflow: hidden;
+  font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #1A1104;
+  background: linear-gradient(180deg, #F2B544 0%, #E8A020 55%, #DA9216 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(110, 62, 0, 0.3),
+    0 2px 0 var(--ak-cta-edge),
+    0 10px 22px -12px var(--ak-cta-glow);
+  transform: translateY(0);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.25s ease,
+    color 0.25s ease,
+    background 0.25s ease;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Блик, который проходит по кнопке при наведении */
+.ak-cta.ak-cta.ak-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -70%;
+  width: 45%;
+  inset-block: 0;
+  z-index: -1;
+  border-radius: 0;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-20deg);
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ak-cta.ak-cta.ak-cta::after { content: none; }
+
+.ak-cta.ak-cta.ak-cta > * { position: relative; }
+
+.ak-cta__arrow {
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ak-cta.ak-cta.ak-cta:hover {
+  color: #1A1104;
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(110, 62, 0, 0.3),
+    0 4px 0 var(--ak-cta-edge),
+    0 16px 30px -12px rgba(232, 160, 32, 0.6);
+}
+
+.ak-cta.ak-cta.ak-cta:hover::before { left: 125%; }
+.ak-cta.ak-cta.ak-cta:hover .ak-cta__arrow { transform: translateX(4px); }
+
+.ak-cta.ak-cta.ak-cta:active {
+  filter: brightness(0.98);
+  transform: translateY(1px);
+  transition-duration: 0.08s;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(110, 62, 0, 0.35),
+    0 0 0 var(--ak-cta-edge),
+    0 6px 14px -8px var(--ak-cta-glow);
+}
+
+.ak-cta.ak-cta.ak-cta:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 4px;
+}
+
+/* Контурная кнопка (в шапке): при наведении становится такой же, как основная */
+.ak-cta.ak-cta.ak-cta--ghost {
+  --ak-cta-edge: rgba(255, 255, 255, 0.14);
+  --ak-cta-glow: rgba(232, 160, 32, 0);
+  color: #FFFFFF;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 2px 0 var(--ak-cta-edge);
+}
+
+.ak-cta.ak-cta.ak-cta--ghost:hover {
+  --ak-cta-edge: #9C620C;
+  color: #1A1104;
+  background: linear-gradient(180deg, #F2B544 0%, #E8A020 55%, #DA9216 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(110, 62, 0, 0.3),
+    0 4px 0 var(--ak-cta-edge),
+    0 16px 30px -12px rgba(232, 160, 32, 0.6);
+}
+
+@media (max-width: 640px) {
+  .ak-cta.ak-cta.ak-cta {
+    height: auto;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 11px 20px 11px 24px;
+    font-size: 11px;
+    line-height: 1.3;
+    letter-spacing: 1px;
+    white-space: normal;
+    text-align: center;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-cta.ak-cta.ak-cta,
+  .ak-cta.ak-cta.ak-cta::before,
+  .ak-cta__arrow { transition: none; }
+  .ak-cta.ak-cta.ak-cta:hover,
+  .ak-cta.ak-cta.ak-cta:active { transform: none; }
+}
+</style>
+<script id="ak-base-js">
+/* Появление блоков при прокрутке для элементов с атрибутом data-ak-reveal.
+   То, что уже видно при загрузке, не прячется. */
+(function () {
+  function init() {
+    var els = document.querySelectorAll('[data-ak-reveal]');
+    if (!els.length) return;
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('ak-in');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    Array.prototype.forEach.call(els, function (el) {
+      if (el.getBoundingClientRect().top < vh * 0.9) return;
+      el.classList.add('ak-prep');
+      io.observe(el);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<style>html{scroll-behavior:smooth}body{margin:0;background:#000;color:#fff;font-family:var(--ak-text);-webkit-font-smoothing:antialiased}</style>
+</head>
+<body>
+<!-- Шапка для внутренних страниц (Услуги, Проекты, О компании). Тот же вид, что у шапки на главной. -->
+<style>
+  .ak-hd {
+    --ak-hd-accent: #E8A020;
+    --ak-hd-ease: cubic-bezier(0.77, 0, 0.18, 1);
+    --ak-hd-out: cubic-bezier(0.22, 1, 0.36, 1);
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+  .ak-hd, .ak-hd * { box-sizing: border-box; }
+  :where(.ak-hd) button { font: inherit; }
+
+  /* ── Nav ── */
+  .ak-hd__nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 56px;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .ak-hd__wordmark {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 6px;
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .ak-hd__nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .ak-hd__nav-link {
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #999999;
+    text-decoration: none;
+    padding: 8px 14px;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .ak-hd__nav-link:hover { color: #ffffff; }
+  .ak-hd__nav-link--active { color: var(--ak-hd-accent); }
+
+  .ak-hd__nav-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .ak-hd__nav-phone {
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 1.2px;
+    color: var(--ak-hd-accent);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+  }
+
+  .ak-hd__nav-phone:hover { color: #ffffff; }
+
+  .ak-hd__hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ak-hd__hamburger span {
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: #ffffff;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .ak-hd__hamburger.is-open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .ak-hd__hamburger.is-open span:nth-child(2) { opacity: 0; }
+  .ak-hd__hamburger.is-open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  .ak-hd__mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000000;
+    z-index: 50;
+    flex-direction: column;
+    padding: 56px 40px 48px;
+  }
+
+  .ak-hd__mobile-menu.is-open { display: flex; }
+
+  .ak-hd__mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 64px;
+  }
+
+  .ak-hd__mobile-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    background: transparent;
+    border: 1px solid #262626;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s ease;
+  }
+
+  .ak-hd__mobile-close:hover { border-color: var(--ak-hd-accent); }
+
+  .ak-hd__mobile-nav-link {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: #666666;
+    text-decoration: none;
+    line-height: 1.2;
+    padding: 16px 0;
+    border-bottom: 1px solid #141414;
+    display: block;
+    transition: color 0.15s ease;
+    text-transform: uppercase;
+  }
+
+  .ak-hd__mobile-nav-link:hover { color: var(--ak-hd-accent); }
+
+  /* ── Выпадающий список «Услуги» ── */
+  .ak-hd__dd { position: relative; }
+
+  .ak-hd__dd-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .ak-hd__caret { transition: transform 0.25s var(--ak-hd-out); }
+  .ak-hd__dd.is-open .ak-hd__dd-toggle { color: #ffffff; }
+  .ak-hd__dd.is-open .ak-hd__caret,
+  .ak-hd__msub-toggle[aria-expanded="true"] .ak-hd__caret { transform: rotate(180deg); }
+
+  .ak-hd__dd-panel {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    width: 560px;
+    padding: 8px;
+    background: rgba(10, 10, 10, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid #262626;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -8px);
+    transition: opacity 0.25s ease, transform 0.25s var(--ak-hd-out), visibility 0s linear 0.25s;
+  }
+
+  /* Мостик, чтобы курсор не терял меню на пути от пункта к панели */
+  .ak-hd__dd-panel::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -14px;
+    height: 14px;
+  }
+
+  .ak-hd__dd.is-open .ak-hd__dd-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition: opacity 0.25s ease, transform 0.25s var(--ak-hd-out), visibility 0s;
+  }
+
+  .ak-hd__dd-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(5, auto);
+  }
+
+  .ak-hd__dd-item {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 12px 16px;
+    text-decoration: none;
+    border-left: 1px solid transparent;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .ak-hd__dd-item:hover,
+  .ak-hd__dd-item:focus-visible {
+    background: #141414;
+    border-left-color: var(--ak-hd-accent);
+    outline: none;
+  }
+
+  .ak-hd__dd-num {
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0px;
+    color: var(--ak-hd-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ak-hd__dd-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: #e6e6e6;
+  }
+
+  .ak-hd__dd-item:hover .ak-hd__dd-name { color: #ffffff; }
+
+  .ak-hd__dd-all {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding: 14px 16px 10px;
+    border-top: 1px solid #262626;
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #999999;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .ak-hd__dd-all:hover { color: var(--ak-hd-accent); }
+
+  /* Подменю в мобильном меню */
+  .ak-hd__mobile-menu { overflow-y: auto; }
+
+  .ak-hd__msub-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #141414;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .ak-hd__msub-toggle[aria-expanded="true"] { color: var(--ak-hd-accent); }
+  .ak-hd__msub-toggle .ak-hd__caret { width: 16px; height: 10px; }
+
+  .ak-hd__msub-list {
+    display: grid;
+    padding: 8px 0 16px;
+    border-bottom: 1px solid #141414;
+  }
+
+  .ak-hd__msub-list[hidden] { display: none; }
+
+  .ak-hd__msub-item {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 10px 0;
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: #cccccc;
+    text-decoration: none;
+  }
+
+  .ak-hd__msub-item:hover { color: #ffffff; }
+
+
+  .ak-hd__nav .ak-cta.ak-cta.ak-cta--ghost { height: 36px; min-height: 0; padding: 0 20px; font-size: 11px; }
+
+  @media (max-width: 1100px) {
+    .ak-hd__nav-links { display: none; }
+    .ak-hd__hamburger { display: flex; }
+    .ak-hd__nav-phone { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    .ak-hd__nav { padding: 0 20px; }
+    .ak-hd__nav .ak-hd__nav-cta.ak-cta.ak-cta { display: none; }
+    .ak-hd__mobile-menu { padding: 56px 24px 48px; }
+  }
+</style>
+<header class="ak-hd">
+  <!-- ── Navigation ── -->
+  <nav class="ak-hd__nav" aria-label="Основная навигация">
+    <a href="/" class="ak-hd__wordmark" aria-label="Аксера — на главную">АКСЕРА</a>
+    <div class="ak-hd__nav-links">
+      <a href="/" class="ak-hd__nav-link" data-nav="home">Главная</a>
+      <div class="ak-hd__dd">
+        <button type="button" class="ak-hd__nav-link ak-hd__nav-link--active ak-hd__dd-toggle" data-nav="services" aria-expanded="false" aria-controls="ak-hd-services">Услуги <svg class="ak-hd__caret" width="9" height="6" viewBox="0 0 9 6" fill="none" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" stroke="currentColor" stroke-width="1.2"></path></svg></button>
+        <div class="ak-hd__dd-panel" id="ak-hd-services" role="menu" aria-label="Услуги">
+          <div class="ak-hd__dd-grid"><a href="/uslugi#ekskavator" class="ak-hd__dd-item" role="menuitem"><span class="ak-hd__dd-num">01</span><span class="ak-hd__dd-name">Экскаватор</span></a><a href="/uslugi#buldozer" class="ak-hd__dd-item" role="menuitem"><span class="ak-hd__dd-num">02</span><span class="ak-hd__dd-name">Бульдозер</span></a><a href="/uslugi#burovaya" class="ak-hd__dd-item" role="menuitem"><span class="ak-hd__dd-num">03</span><span class="ak-hd__dd-name">Буровая установка</span></a><a href="/uslugi#avtokran" class="ak-hd__dd-item" role="menuitem"><span class="ak-hd__dd-num">04</span><span class="ak-hd__dd-name">Автокран</span></a><a href="/uslugi#emkosti" class="ak-hd__dd-item" role="menuitem"><span class="ak-hd__dd-num">05</span><span class="ak-hd__dd-name">Ёмкости</span></a><a href="/uslugi#oborudovanie" class="ak-hd__dd-item" role="menuitem"><span class="ak-hd__dd-num">06</span><span class="ak-hd__dd-name">Оборудование</span></a><a href="/uslugi#konteynery" class="ak-hd__dd-item" role="menuitem"><span class="ak-hd__dd-num">07</span><span class="ak-hd__dd-name">Контейнеры</span></a><a href="/uslugi#moduli" class="ak-hd__dd-item" role="menuitem"><span class="ak-hd__dd-num">08</span><span class="ak-hd__dd-name">Модули</span></a><a href="/uslugi#truby" class="ak-hd__dd-item" role="menuitem"><span class="ak-hd__dd-num">09</span><span class="ak-hd__dd-name">Трубы</span></a><a href="/uslugi#selhoztehnika" class="ak-hd__dd-item" role="menuitem"><span class="ak-hd__dd-num">10</span><span class="ak-hd__dd-name">Сельхозтехника</span></a></div>
+          <a href="/uslugi" class="ak-hd__dd-all">Все услуги · 18 направлений <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a href="/proekty" class="ak-hd__nav-link" data-nav="projects">Проекты</a>
+      <a href="/o-kompanii" class="ak-hd__nav-link" data-nav="about">О компании</a>
+      <a href="#contacts" class="ak-hd__nav-link">Контакты</a>
+    </div>
+    <div class="ak-hd__nav-right">
+      <a href="tel:88004442240" class="ak-hd__nav-phone">8 800 444-22-40</a>
+      <a href="#quiz" class="ak-hd__nav-cta ak-cta ak-cta--ghost" id="ak-hd-order">Заказать</a>
+      <button class="ak-hd__hamburger" aria-label="Открыть меню" aria-expanded="false" aria-controls="ak-hd-mobile-menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- ── Mobile menu ── -->
+  <div class="ak-hd__mobile-menu" id="ak-hd-mobile-menu" role="dialog" aria-modal="true" aria-label="Навигация">
+    <div class="ak-hd__mobile-header">
+      <a href="/" class="ak-hd__wordmark">АКСЕРА</a>
+      <button class="ak-hd__mobile-close" aria-label="Закрыть меню">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"></path></svg>
+      </button>
+    </div>
+    <a href="/" class="ak-hd__mobile-nav-link">Главная</a>
+    <div class="ak-hd__msub">
+      <button type="button" class="ak-hd__mobile-nav-link ak-hd__msub-toggle" aria-expanded="false" aria-controls="ak-hd-msub">Услуги <svg class="ak-hd__caret" width="9" height="6" viewBox="0 0 9 6" fill="none" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" stroke="currentColor" stroke-width="1.2"></path></svg></button>
+      <div class="ak-hd__msub-list" id="ak-hd-msub" hidden><a href="/uslugi#ekskavator" class="ak-hd__msub-item"><span class="ak-hd__dd-num">01</span>Экскаватор</a><a href="/uslugi#buldozer" class="ak-hd__msub-item"><span class="ak-hd__dd-num">02</span>Бульдозер</a><a href="/uslugi#burovaya" class="ak-hd__msub-item"><span class="ak-hd__dd-num">03</span>Буровая установка</a><a href="/uslugi#avtokran" class="ak-hd__msub-item"><span class="ak-hd__dd-num">04</span>Автокран</a><a href="/uslugi#emkosti" class="ak-hd__msub-item"><span class="ak-hd__dd-num">05</span>Ёмкости</a><a href="/uslugi#oborudovanie" class="ak-hd__msub-item"><span class="ak-hd__dd-num">06</span>Оборудование</a><a href="/uslugi#konteynery" class="ak-hd__msub-item"><span class="ak-hd__dd-num">07</span>Контейнеры</a><a href="/uslugi#moduli" class="ak-hd__msub-item"><span class="ak-hd__dd-num">08</span>Модули</a><a href="/uslugi#truby" class="ak-hd__msub-item"><span class="ak-hd__dd-num">09</span>Трубы</a><a href="/uslugi#selhoztehnika" class="ak-hd__msub-item"><span class="ak-hd__dd-num">10</span>Сельхозтехника</a></div>
+    </div>
+    <a href="/proekty" class="ak-hd__mobile-nav-link">Проекты</a>
+    <a href="/o-kompanii" class="ak-hd__mobile-nav-link">О компании</a>
+    <a href="#contacts" class="ak-hd__mobile-nav-link">Контакты</a>
+  </div>
+
+</header>
+<script>
+(function () {
+  var section = document.querySelector('.ak-hd');
+  if (!section) return;
+  /* ── Mobile menu ── */
+  var hamburger = section.querySelector('.ak-hd__hamburger');
+  var mobileMenu = document.getElementById('ak-hd-mobile-menu');
+  var mobileClose = section.querySelector('.ak-hd__mobile-close');
+  var mobileLinks = section.querySelectorAll('a.ak-hd__mobile-nav-link');
+
+  function openMenu() {
+    mobileMenu.classList.add('is-open');
+    hamburger.classList.add('is-open');
+    hamburger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    mobileMenu.classList.remove('is-open');
+    hamburger.classList.remove('is-open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  if (hamburger && mobileMenu) hamburger.addEventListener('click', openMenu);
+  if (mobileClose && mobileMenu) mobileClose.addEventListener('click', closeMenu);
+  mobileLinks.forEach(function (link) { link.addEventListener('click', closeMenu); });
+  section.querySelectorAll('.ak-hd__msub-item').forEach(function (link) { link.addEventListener('click', closeMenu); });
+
+  /* ── Мобильное подменю «Услуги» ── */
+  var msubToggle = section.querySelector('.ak-hd__msub-toggle');
+  var msubList = document.getElementById('ak-hd-msub');
+  if (msubToggle && msubList) {
+    msubToggle.addEventListener('click', function () {
+      var open = msubToggle.getAttribute('aria-expanded') !== 'true';
+      msubToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      msubList.hidden = !open;
+    });
+  }
+
+  /* ── Выпадающий список «Услуги»: наведение, клик, Esc ── */
+  var dd = section.querySelector('.ak-hd__dd');
+  if (dd) {
+    var ddToggle = dd.querySelector('.ak-hd__dd-toggle');
+    var ddTimer;
+    var setDd = function (open) {
+      clearTimeout(ddTimer);
+      dd.classList.toggle('is-open', open);
+      ddToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    var hover = window.matchMedia('(hover: hover)').matches;
+    if (hover) {
+      dd.addEventListener('mouseenter', function () { setDd(true); });
+      dd.addEventListener('mouseleave', function () { ddTimer = setTimeout(function () { setDd(false); }, 180); });
+    }
+    ddToggle.addEventListener('click', function () { setDd(hover ? true : !dd.classList.contains('is-open')); });
+    dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget)) setDd(false); });
+    dd.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setDd(false); }); });
+    document.addEventListener('click', function (e) { if (!dd.contains(e.target)) setDd(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dd.classList.contains('is-open')) { setDd(false); ddToggle.focus(); }
+    });
+  }
+
+})();
+</script>
+
+<!-- Первый экран внутренних страниц. Значения в {{…}} подставляет сборка (site/build/build.py). -->
+<style>
+  .ak-ph {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 88vh;
+    min-height: 88svh;
+    padding: 112px 0 48px;
+    background: #000000;
+    color: #FFFFFF;
+    font-family: var(--ak-text);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .ak-ph *, .ak-ph *::before, .ak-ph *::after { box-sizing: border-box; }
+
+  .ak-ph__bg {
+    position: absolute;
+    inset: -6%;
+    z-index: -3;
+    will-change: transform;
+  }
+
+  .ak-ph__bg img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: ak-ph-in 1.8s var(--ak-out) both;
+  }
+
+  @keyframes ak-ph-in {
+    from { transform: scale(1.18); filter: blur(6px) brightness(0.5); }
+    to   { transform: scale(1); filter: none; }
+  }
+
+  .ak-ph__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(110% 80% at 75% 30%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 100%),
+      linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 35%, rgba(0,0,0,0.8) 72%, #000000 100%);
+  }
+
+  .ak-ph__grain {
+    position: absolute;
+    inset: -50%;
+    z-index: -1;
+    opacity: 0.07;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: ak-ph-grain 0.8s steps(4) infinite;
+  }
+
+  @keyframes ak-ph-grain {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-3%, 2%); }
+    50% { transform: translate(2%, -3%); }
+    75% { transform: translate(-2%, -1%); }
+  }
+
+  .ak-ph__inner { width: 100%; will-change: transform, opacity; }
+
+  .ak-ph__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+    font-size: 12px;
+    letter-spacing: 0.6px;
+    color: #8A8A8A;
+  }
+
+  .ak-ph__crumbs a { color: #CCCCCC; text-decoration: none; transition: color 0.2s ease; }
+  .ak-ph__crumbs a:hover { color: var(--ak-accent); }
+  .ak-ph__crumbs li + li::before { content: '/'; margin-right: 10px; color: #4D4D4D; }
+
+  .ak-ph__h1 {
+    margin: 0;
+    max-width: 18ch;
+    font-family: var(--ak-display);
+    font-size: clamp(44px, 5.4vw, 92px);
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .ak-ph--long .ak-ph__h1 { max-width: 26ch; font-size: clamp(32px, 3.7vw, 58px); line-height: 1.04; }
+  .ak-ph__h1 em { font-style: normal; color: var(--ak-accent); }
+
+  .ak-ph__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 48px;
+    margin-top: 28px;
+  }
+
+  .ak-ph__sub {
+    margin: 0;
+    max-width: 56ch;
+    font-size: 18px;
+    line-height: 1.55;
+    color: #E6E6E6;
+  }
+
+  .ak-ph__text {
+    margin: 14px 0 0;
+    max-width: 62ch;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #A6A6A6;
+  }
+
+  .ak-ph__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+  .ak-ph__stats {
+    display: flex;
+    border-top: 1px solid #262626;
+    padding-top: 24px;
+  }
+
+  .ak-ph__stat { padding: 0 24px; border-right: 1px solid #262626; }
+  .ak-ph__stat:first-child { padding-left: 0; }
+  .ak-ph__stat:last-child { padding-right: 0; border-right: 0; }
+
+  .ak-ph__stat b {
+    display: block;
+    font-family: var(--ak-display);
+    font-size: clamp(26px, 2.6vw, 40px);
+    font-weight: 500;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ak-ph__stat span {
+    display: block;
+    margin-top: 8px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #8A8A8A;
+    white-space: nowrap;
+  }
+
+  .ak-ph__crumbs, .ak-ph .ak-eyebrow, .ak-ph__h1, .ak-ph__row { animation: ak-ph-up 0.9s var(--ak-out) both; }
+  .ak-ph .ak-eyebrow { animation-delay: 0.25s; }
+  .ak-ph__h1 { animation-delay: 0.35s; }
+  .ak-ph__row { animation-delay: 0.55s; }
+
+  @keyframes ak-ph-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 1000px) {
+    .ak-ph__row { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  @media (max-width: 640px) {
+    .ak-ph { min-height: 92svh; padding: 96px 0 32px; }
+    .ak-ph__h1 { font-size: clamp(36px, 11vw, 52px); }
+    .ak-ph--long .ak-ph__h1 { font-size: clamp(28px, 8.4vw, 40px); }
+    .ak-ph__sub { font-size: 16px; }
+    .ak-ph__text { font-size: 14px; }
+    .ak-ph__actions { flex-direction: column; align-items: stretch; }
+    .ak-ph__actions .ak-cta { width: 100%; }
+    .ak-ph__stat { flex: 1; padding: 0 10px; }
+    .ak-ph__stat span { white-space: normal; font-size: 9px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ak-ph__bg img, .ak-ph__grain, .ak-ph__crumbs, .ak-ph .ak-eyebrow, .ak-ph__h1, .ak-ph__row { animation: none; }
+  }
+</style>
+<section class="ak-ph " aria-labelledby="ak-ph-title">
+  <div class="ak-ph__bg" aria-hidden="true"><img src="images/tild3033-6132-4664-b463-333833356663__photo-1629238195855-.jpg" alt="" fetchpriority="high"></div>
+  <div class="ak-ph__shade" aria-hidden="true"></div>
+  <div class="ak-ph__grain" aria-hidden="true"></div>
+  <div class="ak-ph__inner">
+    <div class="ak-wrap">
+      <ol class="ak-ph__crumbs" aria-label="Навигация по сайту"><li><a href="/">Главная</a></li><li><a href="/uslugi">Услуги</a></li><li aria-current="page">Перевозка сельхозтехники</li></ol>
+      <p class="ak-eyebrow">Услуги · Россия и СНГ</p>
+      <h1 class="ak-ph__h1" id="ak-ph-title">Перевозка <em>сельхозтехники</em></h1>
+      <div class="ak-ph__row">
+        <div>
+          <p class="ak-ph__sub">Комбайны, тракторы, жатки и навесное оборудование. Доставляем от дилера или с поля на поле в сжатые сроки сезона.</p>
+          
+          <div class="ak-ph__actions"><a href="#quiz" class="ak-cta"><span>Рассчитать стоимость</span><svg class="ak-cta__arrow" width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M8.5 1.5 12.5 5 8.5 8.5" stroke="currentColor" stroke-width="1.4"></path></svg></a><a href="#faq" class="ak-cta ak-cta--ghost"><span>Частые вопросы</span><svg class="ak-cta__arrow" width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M8.5 1.5 12.5 5 8.5 8.5" stroke="currentColor" stroke-width="1.4"></path></svg></a></div>
+        </div>
+        <div class="ak-ph__stats"><div class="ak-ph__stat"><b>500+</b><span>проверенных ТС</span></div><div class="ak-ph__stat"><b>2000+</b><span>перевозок</span></div><div class="ak-ph__stat"><b>15+</b><span>лет опыта</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var hero = document.querySelector('.ak-ph');
+  if (!hero || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var bg = hero.querySelector('.ak-ph__bg');
+  var inner = hero.querySelector('.ak-ph__inner');
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  var mx = 0, my = 0, cx = 0, cy = 0, visible = true;
+  if (fine) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      mx = (e.clientX - r.left) / r.width - 0.5;
+      my = (e.clientY - r.top) / r.height - 0.5;
+    });
+    hero.addEventListener('pointerleave', function () { mx = 0; my = 0; });
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(hero);
+  }
+  (function loop() {
+    requestAnimationFrame(loop);
+    if (!visible) return;
+    cx += (mx - cx) * 0.06; cy += (my - cy) * 0.06;
+    var h = hero.offsetHeight || 1;
+    var p = Math.min(1, Math.max(0, window.scrollY / h));
+    bg.style.transform = 'translate3d(' + (cx * -16) + 'px,' + (cy * -10 + p * h * 0.25) + 'px,0) scale(' + (1 + p * 0.06) + ')';
+    inner.style.transform = 'translate3d(0,' + (-p * h * 0.08) + 'px,0)';
+    inner.style.opacity = Math.max(0, 1 - p * 1.8).toFixed(3);
+  })();
+})();
+</script>
+
+<!-- Отдельная страница услуги (/uslugi/<id>/): короткий ответ, что перевозим, особенности, этапы, вопросы, похожие услуги.
+     Значения в {{…}} подставляет site/build/build.py из site/build/seo_services.py. -->
+<style>
+  .ak-svc__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .ak-svc__answer {
+    margin: 0 0 56px;
+    font-size: clamp(18px, 1.6vw, 22px);
+    line-height: 1.55;
+    color: var(--ak-ink);
+  }
+
+  .ak-svc__h3 {
+    margin: 0 0 20px;
+    font-family: var(--ak-display);
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 500;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--ak-ink);
+  }
+
+  .ak-svc__part + .ak-svc__part { margin-top: 56px; }
+
+  .ak-svc__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+  .ak-svc__tags li {
+    padding: 10px 16px;
+    border: 1px solid var(--ak-line);
+    border-radius: 999px;
+    font-size: 14px;
+    color: var(--ak-body);
+  }
+
+  .ak-svc__points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--ak-line);
+    border: 1px solid var(--ak-line);
+  }
+
+  .ak-svc__points li { padding: 28px 24px; background: var(--ak-bg); }
+  .ak-svc__points b { display: block; margin-bottom: 10px; font-family: var(--ak-display); font-size: 18px; font-weight: 500; text-transform: uppercase; color: var(--ak-ink); }
+  .ak-svc__points span { font-size: 14px; line-height: 1.6; color: var(--ak-body); }
+
+  .ak-svc__list { margin: 0; padding: 0; list-style: none; counter-reset: ak-svc; }
+
+  .ak-svc__list li {
+    position: relative;
+    padding: 14px 0 14px 44px;
+    border-bottom: 1px solid var(--ak-line-soft);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ak-body);
+    counter-increment: ak-svc;
+  }
+
+  .ak-svc__list li::before {
+    content: counter(ak-svc, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 15px;
+    font-family: var(--ak-display);
+    font-size: 13px;
+    color: var(--ak-accent);
+  }
+
+  .ak-svc__list b { color: var(--ak-ink); font-weight: 500; }
+
+  .ak-svc__aside {
+    position: sticky;
+    top: 110px;
+    padding: 32px;
+    border: 1px solid var(--ak-line);
+    background: var(--ak-surface);
+  }
+
+  .ak-svc__aside::before { content: ''; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px; background: var(--ak-accent); }
+
+  .ak-svc__row { padding: 16px 0; border-bottom: 1px solid var(--ak-line-soft); }
+  .ak-svc__row:first-child { padding-top: 0; }
+  .ak-svc__row small { display: block; margin-bottom: 6px; font-size: 10px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ak-muted); }
+  .ak-svc__row p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ak-ink); }
+  .ak-svc__row a { color: var(--ak-accent); text-decoration: none; }
+  .ak-svc__aside .ak-cta { width: 100%; justify-content: center; margin-top: 24px; }
+
+  .ak-svc__faq { border-top: 1px solid var(--ak-line); }
+  .ak-svc__faq details { border-bottom: 1px solid var(--ak-line); }
+
+  .ak-svc__faq summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 0;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ak-ink);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .ak-svc__faq summary::-webkit-details-marker { display: none; }
+  .ak-svc__faq summary::after { content: '+'; flex-shrink: 0; font-size: 22px; line-height: 1; color: var(--ak-accent); transition: transform 0.3s var(--ak-out); }
+  .ak-svc__faq details[open] summary::after { transform: rotate(45deg); }
+  .ak-svc__faq summary:focus-visible { outline: 1px solid var(--ak-accent); outline-offset: 4px; }
+  .ak-svc__faq p { margin: 0; padding: 0 0 24px; max-width: 72ch; font-size: 15px; line-height: 1.65; color: var(--ak-body); }
+
+  .ak-svc__rel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--ak-line); border: 1px solid var(--ak-line); }
+
+  .ak-svc__rel a {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 150px;
+    padding: 28px;
+    background: var(--ak-bg);
+    color: var(--ak-ink);
+    text-decoration: none;
+    transition: background 0.3s var(--ak-out);
+  }
+
+  .ak-svc__rel a:hover { background: #0D0B07; }
+  .ak-svc__rel b { font-family: var(--ak-display); font-size: 22px; font-weight: 500; line-height: 1.1; text-transform: uppercase; }
+  .ak-svc__rel span { margin-top: auto; font-size: 12px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ak-accent); }
+
+  @media (max-width: 1000px) {
+    .ak-svc__grid { grid-template-columns: 1fr; }
+    .ak-svc__aside { position: static; }
+    .ak-svc__points, .ak-svc__rel { grid-template-columns: 1fr; }
+  }
+</style>
+<section class="ak-sec ak-svc" id="about" aria-labelledby="ak-svc-title">
+  <div class="ak-wrap">
+    <div class="ak-svc__grid">
+      <div>
+        <p class="ak-eyebrow">Коротко об услуге</p>
+        <h2 class="ak-h2" id="ak-svc-title" style="margin-bottom:28px">Перевозка сельхозтехники: <em>как мы работаем</em></h2>
+        <p class="ak-svc__answer">Перевозим комбайны, тракторы, жатки и навесное оборудование. Доставляем технику от дилера или с поля на поле в сжатые сроки сезона, а для широких машин оформляем разрешение на негабарит.</p>
+        <div class="ak-svc__part" data-ak-reveal>
+          <h3 class="ak-svc__h3">Что перевозим</h3>
+          <ul class="ak-svc__tags"><li>Зерноуборочные комбайны</li><li>Тракторы колёсные и гусеничные</li><li>Жатки и адаптеры</li><li>Опрыскиватели и сеялки</li><li>Кормоуборочные комбайны</li><li>Навесное и прицепное оборудование</li></ul>
+        </div>
+        <div class="ak-svc__part" data-ak-reveal>
+          <h3 class="ak-svc__h3">Особенности перевозки</h3>
+          <ul class="ak-svc__points"><li><b>Сезон</b><span>В посевную и уборочную работаем быстро: подаём трал под срочную перегонку техники.</span></li><li><b>Широкие машины</b><span>Комбайны и широкозахватные агрегаты часто шире 3 м, поэтому заранее оформляем разрешение.</span></li><li><b>Жатки отдельно</b><span>Жатку везём на отдельной тележке или площадке, чтобы уменьшить габариты.</span></li></ul>
+        </div>
+        <div class="ak-svc__part" data-ak-reveal>
+          <h3 class="ak-svc__h3">Как организуем перевозку</h3>
+          <ol class="ak-svc__list"><li><b>Заявка.</b> Оставляете заявку с параметрами груза и маршрутом. Менеджер перезванивает в течение 15 минут и уточняет детали.</li><li><b>Расчёт стоимости.</b> Рассчитываем стоимость перевозки с учётом всех особенностей груза и маршрута.</li><li><b>Согласование условий.</b> Согласовываем стоимость и сроки, заключаем договор с фиксированной ценой. Никаких доплат в процессе перевозки.</li><li><b>Подбор транспорта.</b> Подбираем Т/С, сами оформляем разрешения на негабаритный и тяжеловесный груз, разрабатываем маршрут и при необходимости согласуем его с ГИБДД.</li><li><b>Контроль перевозки.</b> Отслеживаем груз на каждом этапе и сообщаем статус в режиме реального времени. Решаем любые вопросы в пути.</li><li><b>Документы.</b> Груз доставлен в целости и сохранности. Подписываем бухгалтерские документы (возможен обмен по ЭДО) и передаём полный пакет документов по перевозке.</li></ol>
+        </div>
+        <div class="ak-svc__part" data-ak-reveal>
+          <h3 class="ak-svc__h3">Что влияет на стоимость</h3>
+          <ol class="ak-svc__list"><li>Масса и габариты груза: от них зависит тип трала и нужны ли разрешения</li><li>Расстояние и маршрут: мосты, ЛЭП, ограничения по массе на дорогах</li><li>Специальное разрешение и сопровождение, если груз негабаритный</li><li>Погрузка и выгрузка: своим ходом, краном или с демонтажем</li><li>Сроки: срочная подача машины стоит дороже плановой</li></ol>
+        </div>
+      </div>
+      <aside class="ak-svc__aside" aria-label="Кратко об услуге">
+        <div class="ak-svc__row"><small>Транспорт</small><p>Трал низкорамный · открытая площадка</p></div>
+        <div class="ak-svc__row"><small>География</small><p>Вся Россия и страны СНГ</p></div>
+        <div class="ak-svc__row"><small>Расчёт стоимости</small><p>Перезвоним за 15 минут, рассчитаем за 30 минут</p></div>
+        <div class="ak-svc__row"><small>Телефон</small><p><a href="tel:88004442240">8 800 444-22-40</a></p></div>
+        <a href="#quiz" class="ak-cta" data-ak-quiz-cargo="Сельхозтехника" data-ak-quiz-type="Спецтехника"><span>Рассчитать стоимость</span><svg class="ak-cta__arrow" width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M8.5 1.5 12.5 5 8.5 8.5" stroke="currentColor" stroke-width="1.4"></path></svg></a>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="ak-sec ak-sec--line ak-svc" id="faq" aria-labelledby="ak-svc-faq">
+  <div class="ak-wrap">
+    <div class="ak-head" data-ak-reveal>
+      <div>
+        <p class="ak-eyebrow">Вопросы и ответы</p>
+        <h2 class="ak-h2" id="ak-svc-faq">Частые <em>вопросы</em></h2>
+      </div>
+    </div>
+    <div class="ak-svc__faq"><details><summary>Перевозите ли комбайны без снятия жатки?</summary><p>Обычно жатку снимают и везут отдельно, так перевозка дешевле и проще по разрешениям.</p></details><details><summary>Можно ли перевезти несколько тракторов одним тралом?</summary><p>Да, если позволяют масса и габариты. Это снижает стоимость перевозки каждой машины.</p></details><details><summary>Сколько стоит перевозка комбайна?</summary><p>Зависит от модели, расстояния и необходимости разрешения. Расчёт займёт до 30 минут.</p></details></div>
+  </div>
+</section>
+<section class="ak-sec ak-sec--line ak-svc" aria-labelledby="ak-svc-rel">
+  <div class="ak-wrap">
+    <div class="ak-head" data-ak-reveal>
+      <div>
+        <p class="ak-eyebrow">Другие услуги</p>
+        <h2 class="ak-h2" id="ak-svc-rel">Перевозим <em>также</em></h2>
+      </div>
+      <a href="/uslugi" class="ak-link">Все 18 услуг <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M8.5 1.5 12.5 5 8.5 8.5" stroke="currentColor" stroke-width="1.4"></path></svg></a>
+    </div>
+    <div class="ak-svc__rel"><a href="/uslugi#ekskavator"><b>Перевозка экскаватора</b><span>Подробнее</span></a><a href="/uslugi#buldozer"><b>Перевозка бульдозера</b><span>Подробнее</span></a><a href="/uslugi#burovaya"><b>Перевозка буровой установки</b><span>Подробнее</span></a></div>
+  </div>
+</section>
+
+<!-- «Выполненные перевозки». Карточки (<article class="ak-pj__card" data-ak-reveal style="--ak-delay:0.00s"><span class="ak-pj__num">01</span><div class="ak-pj__route" aria-label="Маршрут: Краснодар — Ромоданово"><div class="ak-pj__cities"><span>Краснодар</span><span>Ромоданово</span></div><div class="ak-pj__strip" style="--from:11.9%;--to:15.8%" aria-hidden="true"><span class="ak-pj__seg"></span><span class="ak-pj__dot" style="left:11.9%"></span><span class="ak-pj__dot ak-pj__dot--to" style="left:15.8%"></span></div><div class="ak-pj__scale" aria-hidden="true"><span>Запад</span><span>Россия</span><span>Восток</span></div></div><div class="ak-pj__tags"><span>Негабарит</span><span>Промышленное оборудование</span></div><h3 class="ak-pj__title">Перевозка утфелемешалки</h3><p class="ak-pj__text">Доставили утфелемешалку — крупногабаритный агрегат сахарного производства — с юга России на завод в Мордовии.</p></article><article class="ak-pj__card" data-ak-reveal style="--ak-delay:0.08s"><span class="ak-pj__num">02</span><div class="ak-pj__route" aria-label="Маршрут: Астрахань — Петропавловск-Камчатский"><div class="ak-pj__cities"><span>Астрахань</span><span>Петропавловск-Камчатский</span></div><div class="ak-pj__strip" style="--from:17.5%;--to:86.7%" aria-hidden="true"><span class="ak-pj__seg"></span><span class="ak-pj__dot" style="left:17.5%"></span><span class="ak-pj__dot ak-pj__dot--to" style="left:86.7%"></span></div><div class="ak-pj__scale" aria-hidden="true"><span>Запад</span><span>Россия</span><span>Восток</span></div></div><div class="ak-pj__tags"><span>Мультимодальная</span><span>Спецтехника</span></div><h3 class="ak-pj__title">Перевозка автовышки на шасси КАМАЗ</h3><p class="ak-pj__text">Мультимодальная перевозка через всю страну: от Каспийского моря до Камчатки.</p></article><article class="ak-pj__card" data-ak-reveal style="--ak-delay:0.16s"><span class="ak-pj__num">03</span><div class="ak-pj__route" aria-label="Маршрут: Москва — Уссурийск"><div class="ak-pj__cities"><span>Москва</span><span>Уссурийск</span></div><div class="ak-pj__strip" style="--from:11.0%;--to:69.9%" aria-hidden="true"><span class="ak-pj__seg"></span><span class="ak-pj__dot" style="left:11.0%"></span><span class="ak-pj__dot ak-pj__dot--to" style="left:69.9%"></span></div><div class="ak-pj__scale" aria-hidden="true"><span>Запад</span><span>Россия</span><span>Восток</span></div></div><div class="ak-pj__tags"><span>Хрупкий груз</span><span>Модуль</span></div><h3 class="ak-pj__title">Перевозка капсульного дома</h3><p class="ak-pj__text">Капсульный дом с большой площадью остекления — из Москвы в Приморье, через всю Россию.</p></article>) и кнопку (<div class="ak-pj__foot" data-ak-reveal><a href="/proekty" class="ak-cta ak-cta--ghost"><span>Ещё проекты</span><svg class="ak-cta__arrow" width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M8.5 1.5 12.5 5 8.5 8.5" stroke="currentColor" stroke-width="1.4"></path></svg></a></div>) собирает site/build/build.py.
+     Модификатор ak-pj--full — полный список на странице «Проекты». -->
+<style>
+  .ak-pj__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--ak-line);
+    border: 1px solid var(--ak-line);
+  }
+
+  .ak-pj__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 32px 32px 36px;
+    background: var(--ak-bg);
+    transition: background 0.4s var(--ak-out);
+  }
+
+  .ak-pj__card:hover { background: #070707; }
+
+  .ak-pj__num {
+    font-family: var(--ak-display);
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--ak-muted);
+  }
+
+  /* Схема маршрута: полоса — карта России с запада на восток */
+  .ak-pj__route { margin: 28px 0 32px; }
+
+  .ak-pj__cities {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    color: var(--ak-body);
+  }
+
+  .ak-pj__cities span:last-child { text-align: right; }
+
+  .ak-pj__strip {
+    position: relative;
+    height: 22px;
+    margin-top: 12px;
+  }
+
+  .ak-pj__strip::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    height: 1px;
+    background: repeating-linear-gradient(to right, #333333 0 4px, transparent 4px 8px);
+  }
+
+  .ak-pj__seg {
+    position: absolute;
+    top: 50%;
+    left: var(--from);
+    width: calc(var(--to) - var(--from));
+    height: 2px;
+    margin-top: -1px;
+    background: var(--ak-accent);
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 1.2s var(--ak-out) 0.2s;
+  }
+
+  .ak-pj__dot {
+    position: absolute;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    margin: -4.5px 0 0 -4.5px;
+    border-radius: 50%;
+    background: var(--ak-bg);
+    border: 2px solid var(--ak-accent);
+  }
+
+  .ak-pj__dot--to { background: var(--ak-accent); box-shadow: 0 0 0 5px rgba(232, 160, 32, 0.16); }
+
+  .ak-pj__card.ak-in .ak-pj__seg,
+  .ak-pj__card:not(.ak-prep) .ak-pj__seg { transform: scaleX(1); }
+
+  .ak-pj__scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #4D4D4D;
+  }
+
+  .ak-pj__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+
+  .ak-pj__tags span {
+    padding: 5px 10px;
+    border: 1px solid var(--ak-line);
+    border-radius: 999px;
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--ak-body);
+  }
+
+  .ak-pj__tags span:first-child { border-color: rgba(232, 160, 32, 0.45); color: var(--ak-accent); }
+
+  .ak-pj__title {
+    margin: 0 0 14px;
+    font-family: var(--ak-display);
+    font-size: clamp(22px, 1.9vw, 28px);
+    font-weight: 500;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--ak-ink);
+  }
+
+  .ak-pj__text { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ak-body); }
+  .ak-pj__text + .ak-pj__text { margin-top: 12px; color: #A6A6A6; }
+
+  .ak-pj__foot { display: flex; justify-content: center; margin-top: 48px; }
+
+  /* Полный список: фото + текст в строку */
+  .ak-pj--full .ak-pj__grid { grid-template-columns: 1fr; background: none; border: 0; gap: 24px; }
+
+  .ak-pj--full .ak-pj__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+    border: 1px solid var(--ak-line);
+  }
+
+  .ak-pj--full .ak-pj__body { padding: clamp(28px, 3.4vw, 48px); display: flex; flex-direction: column; }
+  .ak-pj--full .ak-pj__title { font-size: clamp(26px, 2.6vw, 38px); }
+
+  .ak-pj__photo {
+    position: relative;
+    min-height: 360px;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 30% 20%, #1C1C1C 0%, #0A0A0A 70%),
+      #0A0A0A;
+    border-right: 1px solid var(--ak-line);
+  }
+
+  .ak-pj__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ak-out); }
+  .ak-pj__card:hover .ak-pj__photo img { transform: scale(1.04); }
+
+  .ak-pj__photo-ph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #4D4D4D;
+    background-image: repeating-linear-gradient(135deg, transparent 0 18px, rgba(255,255,255,0.025) 18px 19px);
+  }
+
+  .ak-pj--full .ak-pj__card:nth-child(even) .ak-pj__photo { order: 2; border-right: 0; border-left: 1px solid var(--ak-line); }
+
+  @media (max-width: 1000px) {
+    .ak-pj__grid { grid-template-columns: 1fr; }
+    .ak-pj--full .ak-pj__card { grid-template-columns: 1fr; }
+    .ak-pj__photo, .ak-pj--full .ak-pj__card:nth-child(even) .ak-pj__photo { order: 0; min-height: 240px; border: 0; border-bottom: 1px solid var(--ak-line); }
+  }
+
+  @media (max-width: 640px) {
+    .ak-pj__card { padding: 24px 20px 28px; }
+    .ak-pj__foot .ak-cta { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ak-pj__seg { transform: none; transition: none; }
+  }
+</style>
+<section class="ak-sec ak-sec--line ak-pj " id="projects" aria-labelledby="ak-pj-title">
+  <div class="ak-wrap">
+    <div class="ak-head" data-ak-reveal>
+      <div>
+        <p class="ak-eyebrow">Проекты</p>
+        <h2 class="ak-h2" id="ak-pj-title">Выполненные <em>перевозки</em></h2>
+      </div>
+      <p class="ak-lead">Реальные проекты с маршрутами и характеристиками</p>
+    </div>
+    <div class="ak-pj__grid"><article class="ak-pj__card" data-ak-reveal style="--ak-delay:0.00s"><span class="ak-pj__num">01</span><div class="ak-pj__route" aria-label="Маршрут: Краснодар — Ромоданово"><div class="ak-pj__cities"><span>Краснодар</span><span>Ромоданово</span></div><div class="ak-pj__strip" style="--from:11.9%;--to:15.8%" aria-hidden="true"><span class="ak-pj__seg"></span><span class="ak-pj__dot" style="left:11.9%"></span><span class="ak-pj__dot ak-pj__dot--to" style="left:15.8%"></span></div><div class="ak-pj__scale" aria-hidden="true"><span>Запад</span><span>Россия</span><span>Восток</span></div></div><div class="ak-pj__tags"><span>Негабарит</span><span>Промышленное оборудование</span></div><h3 class="ak-pj__title">Перевозка утфелемешалки</h3><p class="ak-pj__text">Доставили утфелемешалку — крупногабаритный агрегат сахарного производства — с юга России на завод в Мордовии.</p></article><article class="ak-pj__card" data-ak-reveal style="--ak-delay:0.08s"><span class="ak-pj__num">02</span><div class="ak-pj__route" aria-label="Маршрут: Астрахань — Петропавловск-Камчатский"><div class="ak-pj__cities"><span>Астрахань</span><span>Петропавловск-Камчатский</span></div><div class="ak-pj__strip" style="--from:17.5%;--to:86.7%" aria-hidden="true"><span class="ak-pj__seg"></span><span class="ak-pj__dot" style="left:17.5%"></span><span class="ak-pj__dot ak-pj__dot--to" style="left:86.7%"></span></div><div class="ak-pj__scale" aria-hidden="true"><span>Запад</span><span>Россия</span><span>Восток</span></div></div><div class="ak-pj__tags"><span>Мультимодальная</span><span>Спецтехника</span></div><h3 class="ak-pj__title">Перевозка автовышки на шасси КАМАЗ</h3><p class="ak-pj__text">Мультимодальная перевозка через всю страну: от Каспийского моря до Камчатки.</p></article><article class="ak-pj__card" data-ak-reveal style="--ak-delay:0.16s"><span class="ak-pj__num">03</span><div class="ak-pj__route" aria-label="Маршрут: Москва — Уссурийск"><div class="ak-pj__cities"><span>Москва</span><span>Уссурийск</span></div><div class="ak-pj__strip" style="--from:11.0%;--to:69.9%" aria-hidden="true"><span class="ak-pj__seg"></span><span class="ak-pj__dot" style="left:11.0%"></span><span class="ak-pj__dot ak-pj__dot--to" style="left:69.9%"></span></div><div class="ak-pj__scale" aria-hidden="true"><span>Запад</span><span>Россия</span><span>Восток</span></div></div><div class="ak-pj__tags"><span>Хрупкий груз</span><span>Модуль</span></div><h3 class="ak-pj__title">Перевозка капсульного дома</h3><p class="ak-pj__text">Капсульный дом с большой площадью остекления — из Москвы в Приморье, через всю Россию.</p></article></div>
+    <div class="ak-pj__foot" data-ak-reveal><a href="/proekty" class="ak-cta ak-cta--ghost"><span>Ещё проекты</span><svg class="ak-cta__arrow" width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M8.5 1.5 12.5 5 8.5 8.5" stroke="currentColor" stroke-width="1.4"></path></svg></a></div>
+  </div>
+</section>
+
+<!-- Квиз «Рассчитайте стоимость перевозки». Значения в {{…}} подставляет сборка.
+     Отправка: укажите адрес обработчика в атрибуте data-endpoint у формы (POST, JSON).
+     Без адреса форма только показывает подтверждение и генерирует событие ak:quiz-submit. -->
+<style>
+  .ak-qz__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .ak-qz__aside { position: sticky; top: 96px; }
+  .ak-qz__aside .ak-lead { margin-top: 24px; }
+
+  .ak-qz__perks {
+    display: grid;
+    gap: 0;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ak-line);
+  }
+
+  .ak-qz__perks li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--ak-line);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ak-body);
+  }
+
+  .ak-qz__perks span {
+    font-size: 11px;
+    line-height: 22px;
+    letter-spacing: 1px;
+    color: var(--ak-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ak-qz__call { margin-top: 32px; font-size: 14px; color: var(--ak-muted); }
+  .ak-qz__call a {
+    display: inline-block;
+    margin-top: 6px;
+    font-family: var(--ak-display);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--ak-ink);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .ak-qz__call a:hover { color: var(--ak-accent); }
+
+  /* Карточка квиза */
+  .ak-qz__card {
+    position: relative;
+    padding: clamp(24px, 3.4vw, 48px);
+    background: linear-gradient(180deg, #0E0E0E 0%, #080808 100%);
+    border: 1px solid var(--ak-line);
+  }
+
+  .ak-qz__card::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    top: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--ak-accent) 0%, rgba(232, 160, 32, 0) 70%);
+  }
+
+  /* Прогресс — «дорога» с точками этапов */
+  .ak-qz__road { position: relative; margin: 0 0 40px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); }
+  .ak-qz__road::before,
+  .ak-qz__road::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 6px;
+    height: 1px;
+    background: var(--ak-line);
+  }
+  .ak-qz__road::after {
+    right: auto;
+    width: calc((100% - 12px) * var(--ak-qz-p, 0));
+    background: var(--ak-accent);
+    box-shadow: 0 0 12px rgba(232, 160, 32, 0.6);
+    transition: width 0.6s var(--ak-ease);
+  }
+
+  .ak-qz__road li { position: relative; z-index: 1; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #5C5C5C; transition: color 0.3s ease; }
+  .ak-qz__road li:last-child { text-align: right; }
+  .ak-qz__road li:not(:first-child):not(:last-child) { text-align: center; }
+
+  .ak-qz__road i {
+    display: block;
+    width: 13px;
+    height: 13px;
+    margin-bottom: 12px;
+    border: 1px solid #3A3A3A;
+    border-radius: 50%;
+    background: #000000;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .ak-qz__road li:not(:first-child):not(:last-child) i { margin-inline: auto; }
+  .ak-qz__road li:last-child i { margin-left: auto; }
+  .ak-qz__road li.is-done,
+  .ak-qz__road li.is-current { color: #CCCCCC; }
+  .ak-qz__road li.is-done i { background: var(--ak-accent); border-color: var(--ak-accent); }
+  .ak-qz__road li.is-current i { border-color: var(--ak-accent); box-shadow: 0 0 0 4px rgba(232, 160, 32, 0.18); }
+
+  .ak-qz__step { display: none; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .ak-qz__step.is-active { display: block; animation: ak-qz-in 0.5s var(--ak-out) both; }
+
+  @keyframes ak-qz-in {
+    from { opacity: 0; transform: translateX(16px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .ak-qz__count { margin: 0 0 10px; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ak-accent); }
+
+  .ak-qz__q {
+    display: block;
+    margin: 0 0 28px;
+    padding: 0;
+    font-family: var(--ak-display);
+    font-size: clamp(24px, 2.2vw, 32px);
+    font-weight: 500;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--ak-ink);
+  }
+
+  .ak-qz__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+  .ak-qz__tile { position: relative; display: block; cursor: pointer; }
+  .ak-qz__tile input { position: absolute; opacity: 0; pointer-events: none; }
+
+  .ak-qz__tile span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 14px 16px;
+    border: 1px solid var(--ak-line);
+    background: #0B0B0B;
+    font-size: 15px;
+    line-height: 1.3;
+    color: var(--ak-body);
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+
+  .ak-qz__tile span::before {
+    content: '';
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border: 1px solid #4D4D4D;
+    border-radius: 50%;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .ak-qz__tile:hover span { border-color: #4D4D4D; color: #FFFFFF; }
+  .ak-qz__tile input:checked + span { border-color: var(--ak-accent); background: rgba(232, 160, 32, 0.07); color: #FFFFFF; }
+  .ak-qz__tile input:checked + span::before { border-color: var(--ak-accent); background: var(--ak-accent); box-shadow: inset 0 0 0 3px #0B0B0B; }
+  .ak-qz__tile input:focus-visible + span { outline: 1px solid var(--ak-accent); outline-offset: 2px; }
+
+  .ak-qz__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .ak-qz__fields--1 { grid-template-columns: 1fr; }
+  .ak-qz__fields + .ak-qz__fields,
+  .ak-qz__tiles + .ak-qz__fields,
+  .ak-qz__fields + .ak-qz__tiles { margin-top: 16px; }
+
+  .ak-qz__field { display: grid; gap: 8px; min-width: 0; }
+  .ak-qz__field--wide { grid-column: 1 / -1; }
+
+  .ak-qz__label { font-size: 12px; letter-spacing: 0.4px; color: var(--ak-muted); }
+
+  .ak-qz__input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid var(--ak-line);
+    border-radius: 0;
+    background: #0B0B0B;
+    color: #FFFFFF;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    color-scheme: dark;
+  }
+
+  textarea.ak-qz__input { height: 96px; padding: 14px 16px; resize: vertical; }
+  .ak-qz__input::placeholder { color: #5C5C5C; }
+  .ak-qz__input:hover { border-color: #3A3A3A; }
+  .ak-qz__input:focus { border-color: var(--ak-accent); background: #0E0E0E; }
+  .ak-qz__input[aria-invalid="true"] { border-color: #D9534F; }
+
+  .ak-qz__check { display: flex; align-items: flex-start; gap: 12px; margin-top: 20px; font-size: 14px; line-height: 1.5; color: var(--ak-body); cursor: pointer; }
+  .ak-qz__check input { appearance: none; flex-shrink: 0; width: 18px; height: 18px; margin: 1px 0 0; border: 1px solid #4D4D4D; background: #0B0B0B; cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease; }
+  .ak-qz__check input:checked { border-color: var(--ak-accent); background: var(--ak-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / 11px no-repeat; }
+  .ak-qz__check input:focus-visible { outline: 1px solid var(--ak-accent); outline-offset: 2px; }
+  .ak-qz__check input[aria-invalid="true"] { border-color: #D9534F; }
+  .ak-qz__check a { color: var(--ak-accent); }
+
+  .ak-qz__error { min-height: 20px; margin: 16px 0 0; font-size: 13px; color: #E57373; }
+
+  .ak-qz__nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--ak-line); }
+
+  .ak-qz__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border: 0;
+    background: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--ak-muted);
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  .ak-qz__back:hover { color: #FFFFFF; }
+  .ak-qz__back[hidden] { display: none; }
+  .ak-qz__back:focus-visible { outline: 1px solid var(--ak-accent); outline-offset: 4px; }
+  .ak-qz__nav .ak-cta { margin-left: auto; }
+
+  .ak-qz__done { display: none; text-align: left; }
+  .ak-qz__done.is-active { display: block; animation: ak-qz-in 0.5s var(--ak-out) both; }
+  .ak-qz__done-mark {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 28px;
+    border-radius: 50%;
+    background: var(--ak-accent);
+    color: #1A1104;
+    box-shadow: 0 0 0 8px rgba(232, 160, 32, 0.14);
+  }
+  .ak-qz__done p { margin: 0; max-width: 46ch; font-size: 16px; line-height: 1.6; color: var(--ak-body); }
+  .ak-qz__done .ak-qz__q { margin-bottom: 16px; }
+  .ak-qz__done .ak-link { margin-top: 28px; }
+
+  @media (max-width: 1000px) {
+    .ak-qz__grid { grid-template-columns: 1fr; }
+    .ak-qz__aside { position: static; }
+  }
+
+  @media (max-width: 640px) {
+    .ak-qz__tiles,
+    .ak-qz__fields { grid-template-columns: 1fr; }
+    .ak-qz__fields--2m { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ak-qz__road li { font-size: 0; }
+    .ak-qz__road li.is-current { font-size: 9px; }
+    .ak-qz__nav .ak-cta { flex: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ak-qz__step.is-active, .ak-qz__done.is-active { animation: none; }
+  }
+</style>
+<section class="ak-sec ak-sec--line ak-qz" id="quiz" aria-labelledby="ak-qz-title">
+  <div class="ak-wrap ak-qz__grid">
+    <div class="ak-qz__aside" data-ak-reveal>
+      <p class="ak-eyebrow">Расчёт стоимости</p>
+      <h2 class="ak-h2" id="ak-qz-title">Перевозка сельхозтехники: <em>рассчитаем за 30 минут</em></h2>
+      <p class="ak-lead">Оставьте заявку — менеджер перезвонит в течение 15 минут и уточнит детали.</p>
+      <ul class="ak-qz__perks">
+        <li><span>01</span>Расчёт с учётом разрешений, маршрута и сопровождения</li>
+        <li><span>02</span>Фиксированная цена в договоре, без доплат в пути</li>
+        <li><span>03</span>Окончательный расчёт — только когда груз доставлен</li>
+      </ul>
+      <p class="ak-qz__call">Удобнее голосом? Позвоните:<br><a href="tel:88004442240">8 800 444-22-40</a></p>
+    </div>
+
+    <div class="ak-qz__card" data-ak-reveal style="--ak-delay: 0.1s">
+      <form class="ak-qz__form" novalidate data-endpoint="">
+        <ol class="ak-qz__road" aria-hidden="true">
+          <li><i></i>Груз</li><li><i></i>Маршрут</li><li><i></i>Параметры</li><li><i></i>Сроки</li><li><i></i>Контакты</li>
+        </ol>
+
+        <fieldset class="ak-qz__step is-active" data-step="1">
+          <p class="ak-qz__count">Шаг 1 из 5</p>
+          <legend class="ak-qz__q">Что нужно перевезти?</legend>
+          <div class="ak-qz__tiles">
+            <label class="ak-qz__tile"><input type="radio" name="cargo_type" value="Спецтехника" required><span>Спецтехника</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="cargo_type" value="Оборудование"><span>Оборудование</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="cargo_type" value="Негабаритный груз"><span>Негабаритный груз</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="cargo_type" value="Ёмкости и резервуары"><span>Ёмкости и резервуары</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="cargo_type" value="Модули и контейнеры"><span>Модули и контейнеры</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="cargo_type" value="Другое"><span>Другое</span></label>
+          </div>
+          <div class="ak-qz__fields ak-qz__fields--1">
+            <label class="ak-qz__field"><span class="ak-qz__label">Что именно (модель, название) — по желанию</span><input class="ak-qz__input" type="text" name="cargo_name" id="ak-qz-cargo-name" placeholder="Например, экскаватор Hitachi ZX200"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="ak-qz__step" data-step="2">
+          <p class="ak-qz__count">Шаг 2 из 5</p>
+          <legend class="ak-qz__q">Откуда и куда?</legend>
+          <div class="ak-qz__fields ak-qz__fields--1">
+            <label class="ak-qz__field"><span class="ak-qz__label">Место погрузки</span><input class="ak-qz__input" type="text" name="from" id="ak-qz-from" placeholder="Город или адрес" required></label>
+            <label class="ak-qz__field"><span class="ak-qz__label">Место выгрузки</span><input class="ak-qz__input" type="text" name="to" id="ak-qz-to" placeholder="Город или адрес" required></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="ak-qz__step" data-step="3">
+          <p class="ak-qz__count">Шаг 3 из 5</p>
+          <legend class="ak-qz__q">Параметры груза</legend>
+          <div class="ak-qz__fields ak-qz__fields--2m">
+            <label class="ak-qz__field"><span class="ak-qz__label">Вес, т</span><input class="ak-qz__input" type="number" inputmode="decimal" min="0" step="0.1" name="weight" id="ak-qz-weight" placeholder="25"></label>
+            <label class="ak-qz__field"><span class="ak-qz__label">Длина, м</span><input class="ak-qz__input" type="number" inputmode="decimal" min="0" step="0.01" name="length" id="ak-qz-length" placeholder="9.5"></label>
+            <label class="ak-qz__field"><span class="ak-qz__label">Ширина, м</span><input class="ak-qz__input" type="number" inputmode="decimal" min="0" step="0.01" name="width" id="ak-qz-width" placeholder="3.2"></label>
+            <label class="ak-qz__field"><span class="ak-qz__label">Высота, м</span><input class="ak-qz__input" type="number" inputmode="decimal" min="0" step="0.01" name="height" id="ak-qz-height" placeholder="3.1"></label>
+          </div>
+          <label class="ak-qz__check"><input type="checkbox" name="params_unknown" id="ak-qz-unknown" value="да">Не знаю точных параметров — уточним вместе с менеджером</label>
+        </fieldset>
+
+        <fieldset class="ak-qz__step" data-step="4">
+          <p class="ak-qz__count">Шаг 4 из 5</p>
+          <legend class="ak-qz__q">Когда нужна перевозка?</legend>
+          <div class="ak-qz__tiles">
+            <label class="ak-qz__tile"><input type="radio" name="timing" value="Срочно, в ближайшие 1–2 дня" required><span>Срочно, в ближайшие 1–2 дня</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="timing" value="В течение недели"><span>В течение недели</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="timing" value="В течение месяца"><span>В течение месяца</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="timing" value="Пока считаю стоимость"><span>Пока считаю стоимость</span></label>
+          </div>
+          <div class="ak-qz__fields ak-qz__fields--1">
+            <label class="ak-qz__field"><span class="ak-qz__label">Желаемая дата погрузки — по желанию</span><input class="ak-qz__input" type="date" name="date" id="ak-qz-date"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="ak-qz__step" data-step="5">
+          <p class="ak-qz__count">Шаг 5 из 5</p>
+          <legend class="ak-qz__q">Куда прислать расчёт?</legend>
+          <div class="ak-qz__fields">
+            <label class="ak-qz__field"><span class="ak-qz__label">Имя</span><input class="ak-qz__input" type="text" name="name" id="ak-qz-name" autocomplete="name" placeholder="Как к вам обращаться" required></label>
+            <label class="ak-qz__field"><span class="ak-qz__label">Телефон</span><input class="ak-qz__input" type="tel" name="phone" id="ak-qz-phone" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required></label>
+          </div>
+          <p class="ak-qz__label" style="margin: 20px 0 10px">Как удобнее связаться</p>
+          <div class="ak-qz__tiles" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+            <label class="ak-qz__tile"><input type="radio" name="channel" value="Звонок" checked><span>Звонок</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="channel" value="Telegram"><span>Telegram</span></label>
+            <label class="ak-qz__tile"><input type="radio" name="channel" value="MAX"><span>MAX</span></label>
+          </div>
+          <label class="ak-qz__check"><input type="checkbox" name="consent" id="ak-qz-consent" value="да" required>Согласен на обработку персональных данных в соответствии с <a href="/privacy">политикой конфиденциальности</a></label>
+        </fieldset>
+
+        <div class="ak-qz__done" role="status">
+          <div class="ak-qz__done-mark" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 22 18" fill="none"><path d="M2 9.5l6 6L20 2" stroke="currentColor" stroke-width="2.4"/></svg></div>
+          <p class="ak-qz__q">Заявка принята</p>
+          <p>Менеджер перезвонит в течение 15 минут, уточнит детали и рассчитает стоимость перевозки в течение 30 минут.</p>
+          <button type="button" class="ak-link ak-qz__again">Отправить ещё одну заявку <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M8.5 1.5 12.5 5 8.5 8.5" stroke="currentColor" stroke-width="1.4"></path></svg></button>
+        </div>
+
+        <p class="ak-qz__error" aria-live="polite"></p>
+
+        <div class="ak-qz__nav">
+          <button type="button" class="ak-qz__back" hidden><svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M14 5H2M5.5 1.5 1.5 5l4 3.5" stroke="currentColor" stroke-width="1.4"></path></svg>Назад</button>
+          <button type="submit" class="ak-cta ak-qz__next"><span>Далее</span><svg class="ak-cta__arrow" width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M8.5 1.5 12.5 5 8.5 8.5" stroke="currentColor" stroke-width="1.4"></path></svg></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var root = document.getElementById('quiz');
+  if (!root) return;
+  var form = root.querySelector('.ak-qz__form');
+  var steps = root.querySelectorAll('.ak-qz__step');
+  var road = root.querySelector('.ak-qz__road');
+  var dots = road.querySelectorAll('li');
+  var back = root.querySelector('.ak-qz__back');
+  var next = root.querySelector('.ak-qz__next');
+  var nextLabel = next.querySelector('span');
+  var error = root.querySelector('.ak-qz__error');
+  var done = root.querySelector('.ak-qz__done');
+  var nav = root.querySelector('.ak-qz__nav');
+  var total = steps.length;
+  var cur = 0;
+
+  function show(i) {
+    cur = i;
+    steps.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
+    dots.forEach(function (d, k) {
+      d.classList.toggle('is-done', k < i);
+      d.classList.toggle('is-current', k === i);
+    });
+    road.style.setProperty('--ak-qz-p', (i / (total - 1)).toFixed(3));
+    back.hidden = i === 0;
+    nextLabel.textContent = i === total - 1 ? 'Отправить заявку' : 'Далее';
+    error.textContent = '';
+  }
+
+  function mark(el, bad) { el.setAttribute('aria-invalid', bad ? 'true' : 'false'); }
+
+  function validate(i) {
+    var step = steps[i];
+    var msg = '';
+    step.querySelectorAll('[aria-invalid]').forEach(function (el) { mark(el, false); });
+
+    var radios = {};
+    step.querySelectorAll('input[type="radio"][required]').forEach(function (r) { radios[r.name] = true; });
+    Object.keys(radios).forEach(function (name) {
+      if (!form.querySelector('input[name="' + name + '"]:checked')) msg = msg || 'Выберите один из вариантов.';
+    });
+
+    step.querySelectorAll('input[required]:not([type="radio"]):not([type="checkbox"])').forEach(function (el) {
+      if (!el.value.trim()) { mark(el, true); msg = msg || 'Заполните отмеченные поля.'; }
+    });
+
+    if (step.dataset.step === '3') {
+      var any = ['weight', 'length', 'width', 'height'].some(function (n) { return form.elements[n].value; });
+      if (!any && !form.elements.params_unknown.checked) {
+        mark(form.elements.weight, true);
+        msg = 'Укажите хотя бы вес или отметьте, что не знаете точных параметров.';
+      }
+    }
+
+    if (step.dataset.step === '5') {
+      var digits = form.elements.phone.value.replace(/\D/g, '');
+      if (form.elements.phone.value && digits.length < 10) { mark(form.elements.phone, true); msg = msg || 'Проверьте номер телефона.'; }
+      if (!form.elements.consent.checked) { mark(form.elements.consent, true); msg = msg || 'Нужно согласие на обработку персональных данных.'; }
+    }
+
+    error.textContent = msg;
+    if (msg) {
+      var first = step.querySelector('[aria-invalid="true"]') || step.querySelector('input');
+      if (first) first.focus();
+    }
+    return !msg;
+  }
+
+  function collect() {
+    var data = {};
+    new FormData(form).forEach(function (v, k) { if (v !== '') data[k] = v; });
+    data.page = location.pathname;
+    return data;
+  }
+
+  function finish() {
+    steps.forEach(function (s) { s.classList.remove('is-active'); });
+    dots.forEach(function (d) { d.classList.add('is-done'); d.classList.remove('is-current'); });
+    road.style.setProperty('--ak-qz-p', '1');
+    nav.style.display = 'none';
+    error.textContent = '';
+    done.classList.add('is-active');
+  }
+
+  function send() {
+    var data = collect();
+    root.dispatchEvent(new CustomEvent('ak:quiz-submit', { bubbles: true, detail: data }));
+    var url = form.getAttribute('data-endpoint');
+    if (!url) { finish(); return; }
+    next.disabled = true;
+    nextLabel.textContent = 'Отправляем…';
+    fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); finish(); })
+      .catch(function () {
+        error.textContent = 'Не удалось отправить заявку. Позвоните нам: 8 800 444-22-40';
+        nextLabel.textContent = 'Отправить заявку';
+      })
+      .then(function () { next.disabled = false; });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate(cur)) return;
+    if (cur < total - 1) show(cur + 1);
+    else send();
+  });
+
+  back.addEventListener('click', function () { if (cur > 0) show(cur - 1); });
+
+  form.addEventListener('input', function (e) {
+    if (e.target.getAttribute('aria-invalid') === 'true') mark(e.target, false);
+    if (e.target.name === 'params_unknown') mark(form.elements.weight, false);
+  });
+
+  root.querySelector('.ak-qz__again').addEventListener('click', function () {
+    form.reset();
+    done.classList.remove('is-active');
+    nav.style.display = '';
+    show(0);
+  });
+
+  /* Предзаполнение из карточек услуг: ссылка с data-ak-quiz-cargo="…" */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-ak-quiz-cargo]');
+    if (!a) return;
+    form.elements.cargo_name.value = a.getAttribute('data-ak-quiz-cargo');
+    var type = a.getAttribute('data-ak-quiz-type');
+    if (type) {
+      var r = form.querySelector('input[name="cargo_type"][value="' + type + '"]');
+      if (r) r.checked = true;
+    }
+    if (!done.classList.contains('is-active')) show(0);
+  });
+
+  show(0);
+})();
+</script>
+
+<!-- Подвал с контактами и реквизитами. Значения в {{…}} подставляет site/build/build.py. -->
+<style>
+  .ak-ft {
+    position: relative;
+    padding: clamp(72px, 8vw, 112px) 0 32px;
+    background: #050505;
+    border-top: 1px solid var(--ak-line);
+    color: var(--ak-body);
+    font-family: var(--ak-text);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow: hidden;
+  }
+
+  .ak-ft *, .ak-ft *::before, .ak-ft *::after { box-sizing: border-box; }
+
+  .ak-ft a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
+  .ak-ft a:hover { color: var(--ak-accent); }
+  .ak-ft a:focus-visible { outline: 1px solid var(--ak-accent); outline-offset: 3px; }
+
+  .ak-ft__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+    gap: 48px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--ak-line);
+  }
+
+  .ak-ft__logo {
+    display: inline-block;
+    font-family: var(--ak-display);
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--ak-ink) !important;
+  }
+
+  .ak-ft__about { margin: 20px 0 28px; max-width: 34ch; color: var(--ak-muted); }
+
+  .ak-ft__phone {
+    display: block;
+    font-family: var(--ak-display);
+    font-size: clamp(24px, 2.2vw, 32px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+    color: var(--ak-ink) !important;
+  }
+
+  .ak-ft__phone:hover { color: var(--ak-accent) !important; }
+
+  .ak-ft__mail { display: inline-block; margin-top: 8px; }
+
+  .ak-ft__msg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+
+  .ak-ft__msg a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid var(--ak-line);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    color: var(--ak-ink);
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .ak-ft__msg a:hover { border-color: var(--ak-accent); }
+
+  .ak-ft__h {
+    margin: 0 0 20px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--ak-accent);
+  }
+
+  .ak-ft__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+
+  .ak-ft__req { margin: 0; display: grid; gap: 10px; }
+  .ak-ft__req div { display: grid; gap: 2px; }
+  .ak-ft__req dt { font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase; color: #5C5C5C; }
+  .ak-ft__req dd { margin: 0; }
+
+  .ak-ft__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 28px;
+    font-size: 12px;
+    color: #5C5C5C;
+  }
+
+  .ak-ft__mark {
+    margin: 48px 0 0;
+    font-family: var(--ak-display);
+    font-size: clamp(64px, 17vw, 260px);
+    font-weight: 500;
+    line-height: 0.8;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    text-align: center;
+    color: transparent;
+    background: linear-gradient(180deg, #1A1A1A 0%, #050505 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    user-select: none;
+  }
+
+  @media (max-width: 1000px) {
+    .ak-ft__top { grid-template-columns: 1fr 1fr; }
+    .ak-ft__brand { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 640px) {
+    .ak-ft__top { grid-template-columns: 1fr; gap: 36px; }
+  }
+</style>
+<footer class="ak-ft" id="contacts">
+  <div class="ak-wrap">
+    <div class="ak-ft__top">
+      <div class="ak-ft__brand">
+        <a href="/" class="ak-ft__logo" aria-label="Аксера — на главную">АКСЕРА</a>
+        <p class="ak-ft__about">Перевозка спецтехники, оборудования и негабаритных грузов по России и СНГ.</p>
+        <a class="ak-ft__phone" href="tel:88004442240">8 800 444-22-40</a>
+        <a class="ak-ft__mail" href="mailto:info@aksera.ru">info@aksera.ru</a>
+        <div class="ak-ft__msg">
+          <a href="https://t.me/+79826094002" target="_blank" rel="noopener">Telegram</a>
+          <a href="tel:+79826094002" title="Мессенджер MAX: +7 982 609-40-02">MAX</a>
+        </div>
+      </div>
+      <nav aria-label="Разделы сайта">
+        <p class="ak-ft__h">Разделы</p>
+        <ul class="ak-ft__list">
+          <li><a href="/">Главная</a></li>
+          <li><a href="/uslugi">Услуги</a></li>
+          <li><a href="/proekty">Проекты</a></li>
+          <li><a href="/o-kompanii">О компании</a></li>
+          <li><a href="#quiz">Рассчитать стоимость</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Популярные услуги">
+        <p class="ak-ft__h">Услуги</p>
+        <ul class="ak-ft__list"><li><a href="/uslugi#ekskavator">Перевозка экскаватора</a></li><li><a href="/uslugi#oborudovanie">Перевозка оборудования</a></li><li><a href="/uslugi#emkosti">Перевозка ёмкостей</a></li><li><a href="/uslugi#voennaya">Перевозка военной техники</a></li><li><a href="/uslugi#burovaya">Перевозка буровой установки</a></li><li><a href="/uslugi#moduli">Перевозка модулей</a></li><li><a href="/uslugi">Все услуги</a></li></ul>
+      </nav>
+      <div>
+        <p class="ak-ft__h">Реквизиты</p>
+        <dl class="ak-ft__req">
+          <div><dt>Компания</dt><dd>ООО «АКСЕРА»</dd></div>
+          <div><dt>ИНН / ОГРН</dt><dd>6685232339 / 1269600010118</dd></div>
+          <div><dt>Офис</dt><dd>620010, г. Екатеринбург, ул. Торговая, 5, офис 424</dd></div>
+          <div><dt>Юридический адрес</dt><dd>620089, г. Екатеринбург, ул. Саввы Белых, д. 11, кв. 74</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="ak-ft__bottom">
+      <span>© 2026 ООО «АКСЕРА». Все права защищены.</span>
+      <a href="/privacy">Политика обработки персональных данных</a>
+    </div>
+    <p class="ak-ft__mark" aria-hidden="true">Аксера</p>
+  </div>
+</footer>
+
+</body>
+</html>
