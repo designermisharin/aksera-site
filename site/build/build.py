@@ -477,7 +477,80 @@ def edit_fleet(b):
     b = b.replace("n: 'Еврофура-тент 110 м³', ", "n: 'Еврофура-тент 110 м³, удлинённая 16 м', ")
     b = b.replace("n: 'Открытая площадка',  ", "n: 'Открытая площадка без бортов', ")
     b = b.replace('<a href="#" class="vb-w3k__btn ak-cta">', '<a href="#quiz" class="vb-w3k__btn ak-cta">')
-    return b
+    return fleet_schemes(b)
+
+
+FLEET_CSS = '''  /* ak-fl-start: карточки со схемами тралов */
+  .ak-fl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #262626; border: 1px solid #262626; }
+  .ak-fl__card { -webkit-appearance: none; appearance: none; border: 0; margin: 0; padding: 0; font: inherit; color: inherit; text-align: left;
+    background: #0d0d0d; cursor: pointer; display: flex; flex-direction: column; min-width: 0; transition: background 0.3s ease; }
+  .ak-fl__card:hover { background: #121212; }
+  .ak-fl__card:focus-visible { outline: 1px solid #E8A020; outline-offset: -1px; }
+  .ak-fl__pv { display: block; height: 128px; padding: 20px 18px 12px; background-color: #0a0a0a;
+    background-image: linear-gradient(#151515 1px, transparent 1px), linear-gradient(90deg, #151515 1px, transparent 1px);
+    background-size: 24px 24px; border-bottom: 1px solid #1f1f1f; color: #8f8f8f; transition: color 0.3s ease; }
+  .ak-fl__card:hover .ak-fl__pv, .ak-fl__card:focus-visible .ak-fl__pv { color: #E8A020; }
+  .ak-fl__pv svg { width: 100%; height: 100%; display: block; }
+  .ak-fl__body { display: flex; flex-direction: column; gap: 7px; padding: 14px 16px 16px; flex: 1; }
+  .ak-fl__tag { font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 9px;
+    letter-spacing: 1px; text-transform: uppercase; color: #E8A020; line-height: 1.4; }
+  .ak-fl__name { font-family: 'Oswald', sans-serif; font-size: 0.85rem; font-weight: 500; letter-spacing: -0.01em; text-transform: uppercase;
+    color: #fff; line-height: 1.25; }
+  .ak-fl__more { margin-top: auto; padding-top: 6px; font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 9px; letter-spacing: 0.9px; text-transform: uppercase; color: #888; transition: color 0.25s ease; }
+  .ak-fl__card:hover .ak-fl__more, .ak-fl__card:focus-visible .ak-fl__more { color: #E8A020; }
+  .ak-fl__pv svg *, .vb-w3k__bp svg * { fill: none; stroke: currentColor; stroke-width: 1.1; vector-effect: non-scaling-stroke;
+    stroke-linecap: round; stroke-linejoin: round; }
+  .ak-fl__pv svg .ak-bp-thin, .vb-w3k__bp svg .ak-bp-thin { stroke: #5c5c5c; }
+  .ak-fl__card:hover .ak-fl__pv svg .ak-bp-thin { stroke: #8a6418; }
+  .ak-fl__pv svg .ak-bp-ground, .vb-w3k__bp svg .ak-bp-ground { stroke: #3a3a3a; }
+  .vb-w3k__bp svg .ak-bp-axis { stroke: #3a3a3a; }
+  .vb-w3k__bp svg .ak-bp-dim { stroke: #E8A020; stroke-width: 0.9; }
+  .vb-w3k__bp svg .ak-bp-ext { stroke: #E8A020; stroke-width: 0.6; opacity: 0.55; }
+  .vb-w3k__bp svg .ak-bp-ah { fill: #E8A020; stroke: none; }
+  .ak-fl__pv svg .ak-bp-alt, .vb-w3k__bp svg .ak-bp-alt { stroke: #E8A020; opacity: 0.7; }
+  .vb-w3k__bp svg text { fill: #E8A020; stroke: none; }
+  .vb-w3k__bp[hidden] { display: none; }
+  .vb-w3k__modal-panel.vb-w3k__modal-panel { width: min(1080px, 100%); }
+  @media (max-width: 1100px) { .ak-fl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 800px) { .ak-fl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) {
+    .ak-fl__pv { height: 82px; padding: 12px 10px 8px; }
+    .ak-fl__body { padding: 12px 12px 14px; gap: 6px; }
+    .ak-fl__name { font-size: 0.72rem; }
+    .ak-fl__tag, .ak-fl__more { font-size: 8px; }
+  }
+  @media (max-width: 800px) {
+    .vb-w3k__bp { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .vb-w3k__bp svg { min-width: 720px; }
+    .vb-w3k__bp-label::after { content: ' · листайте →'; color: #E8A020; }
+  }
+  /* ak-fl-end */
+'''
+
+
+def fleet_schemes(b):
+    """«Парк транспорта»: карточки и модалка со схемами тралов (размеры — со схем-образцов, рисунок свой)."""
+    js = open(os.path.join(SITE, 'build', 'fleet_schemes.js'), encoding='utf-8').read()
+    items = re.findall(r"\{ n: '([^']+)', meta: '([^']+)'", js)
+    cards = []
+    for i, (name, meta) in enumerate(items):
+        cards.append('<button type="button" class="ak-fl__card" data-ak-fl="%d"> <span class="ak-fl__pv" aria-hidden="true"></span> '
+                     '<span class="ak-fl__body"> <span class="ak-fl__tag">%02d · %s</span> <span class="ak-fl__name">%s</span> '
+                     '<span class="ak-fl__more">Схема и размеры <span aria-hidden="true">→</span></span> </span> </button>'
+                     % (i, i + 1, html.escape(meta), html.escape(name)))
+    a = b.find('<div class="vb-w3k__transport-layout')
+    e = b.find('</div><!-- /transport-layout -->', a)
+    b = b[:a] + '<div class="vb-w3k__transport-layout ak-fl vb-w3k__reveal" style="transition-delay:0.1s"> %s ' % ' '.join(cards) + b[e:]
+    b = re.sub(r'<span class="vb-w3k__transport-count">[^<]*</span>',
+               '<span class="vb-w3k__transport-count">%d видов</span>' % len(items), b, count=1)
+    a = b.find('/* ── Fleet blueprints')
+    a = b.rfind('\n', 0, a) + 1
+    e = b.find('\n}());\n</script>', a)
+    b = b[:a] + js.rstrip('\n') + b[e:]
+    b = re.sub(r'  /\* ak-fl-start.*?/\* ak-fl-end \*/\n', '', b, flags=re.S)
+    i = b.find('</style>')
+    return b[:i] + FLEET_CSS + b[i:]
 
 
 def edit_numbers(b):
